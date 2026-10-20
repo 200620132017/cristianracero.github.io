@@ -3,44 +3,243 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cristian Racero Romero</title>
-  <link rel="stylesheet" href="css/index.css">
+  <title>Cristian Racero Romero · Software & Computing Engineer</title>
+  
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
 
-  <!-- Foto superior -->
-  <div class="top-photo">
-    <img src="img/index/miFoto.jpg" alt="Foto de Cristian Racero" class="profile-photo">
-  </div>
-
-  <!-- Menú -->
-  <nav>
-    <a href="index.html" class="active">INICIO</a>
-    <a href="html/proyectos.html">PROYECTOS</a>
-    <a href="html/articulos.html">ARTÍCULOS</a>
-    <a href="html/cv.html">CV</a>
-    <a href="html/redes.html">REDES SOCIALES</a>
-    
-  </nav>
-
-  <!-- Hero principal -->
-  <section class="hero">
-    <img src="img/index/chip.png" alt="Chip" class="hero-image">
-
-    <div class="description">
-      <p>Estudiante de Ingeniería Informática · UMA</p>
-      <p>Me mueve la curiosidad: sistemas, IA, rendimiento de algoritmos y diseño funcional.</p>
-      <p>Siempre aprendiendo, siempre construyendo.</p>
+  <!-- CABECERA PRINCIPAL CON FOTO Y MENÚ -->
+  <header class="top-header">
+    <div class="profile-avatar-box">
+      <img src="img/index/miFoto.jpg" alt="Cristian Racero Romero" class="profile-avatar">
     </div>
 
-    <h1 class="name">CRISTIAN RACERO ROMERO</h1>
-  </section>
+    <nav class="nav-menu">
+      <a href="index.html" class="active">INICIO</a>
+      <a href="html/proyectos.html">PROYECTOS</a>
+      <a href="html/articulos.html">ARTÍCULOS</a>
+      <a href="html/cv.html">CV</a>
+      <a href="html/redes.html">REDES SOCIALES</a>
+    </nav>
+  </header>
 
-  <footer>
-    © 2026 Cristian Racero
+  <main class="main-container">
+
+    <!-- PRESENTACIÓN Y BANNER ILUSTRATIVO -->
+    <section class="banner-section">
+      <div class="pcb-banner-box">
+        <img src="img/index/chip.png" alt="Circuito PCB Cristian Racero" class="pcb-chip-img">
+      </div>
+
+      <div class="intro-text-block">
+        <p class="intro-sub">Estudiante de Ingeniería Informática · UMA</p>
+        <p class="intro-desc">Me mueve la curiosidad: sistemas, IA, rendimiento de algoritmos y diseño funcional.</p>
+        <p class="intro-motto">«Siempre aprendiendo, siempre construyendo.»</p>
+      </div>
+
+      <h1 class="main-title-glow">CRISTIAN <span class="title-highlight">RACERO ROMERO</span></h1>
+    </section>
+
+    <!-- BUSCADOR INTERACTIVO EN TIEMPO REAL -->
+    <section class="search-section">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="site-search" placeholder="Buscar en la web (proyectos, eventos, hackatones, artículos: Python, Malackathon, IA...)" autocomplete="off">
+        <button id="clear-search" class="clear-search-btn" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="search-results" class="search-results-container" style="display: none;"></div>
+    </section>
+
+    <!-- PROYECTOS DESTACADOS -->
+    <section class="home-section">
+      <div class="section-top-bar">
+        <h2 class="section-heading"><i class="fa-solid fa-code"></i> Proyectos Destacados</h2>
+        <a href="html/proyectos.html" class="section-link">Ver catálogo completo &rarr;</a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Linux IPTV Player -->
+        <article class="project-summary-card">
+          <span class="card-badge">Desktop App · Streaming</span>
+          <h3>Linux IPTV Player</h3>
+          <p>Reproductor nativo de escritorio para Linux con decodificación acelerada por GPU (VA-API/NVDEC) mediante <code>libmpv</code>, búfer elástico y reconexión automática en flujos HLS.</p>
+          <div class="card-bottom">
+            <span class="card-tags">Python · PyQt5 · libmpv</span>
+            <a href="html/proyectos/proyecto-iptv.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Simulador Mundial -->
+        <article class="project-summary-card">
+          <span class="card-badge">IA / Machine Learning</span>
+          <h3>Simulador Estocástico Mundial 2026</h3>
+          <p>Pipeline predictivo de goles esperados (xG) y cascada probabilística entrenado con XGBoost Regressor y distribuciones discretas de Poisson en SciPy.</p>
+          <div class="card-bottom">
+            <span class="card-tags">Python · XGBoost · SciPy</span>
+            <a href="html/proyectos/proyecto-simuladorMundial.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Parking Embebido -->
+        <article class="project-summary-card">
+          <span class="card-badge">Hardware · Embebidos</span>
+          <h3>Sistema de Parking Automático</h3>
+          <p>Controlador físico en C/C++ sobre Arduino con filtrado en tiempo real de señales ultrasónicas (HC-SR04) y servomotores.</p>
+          <div class="card-bottom">
+            <span class="card-tags">Arduino · C/C++ · HC-SR04</span>
+            <a href="html/proyectos/proyecto-parking.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EVENTOS Y HACKATONES -->
+    <section class="home-section">
+      <div class="section-top-bar">
+        <h2 class="section-heading"><i class="fa-solid fa-trophy"></i> Eventos y Hackatones</h2>
+      </div>
+      <div class="events-list">
+        
+        <!-- III Malackathon 2026 -->
+        <article class="event-item-card">
+          <div class="event-item-header">
+            <h3>III Edición Malackathon (2026)</h3>
+            <span class="event-date">15 y 16 de Octubre de 2026</span>
+          </div>
+          <p class="event-role">Competición de Desarrollo de Software y Prototipado Rápido</p>
+          <p class="event-desc">
+            Participación presencial en la hackatón de la Universidad de Málaga (ETSII), colaborando intensivamente en equipo para diseñar e implementar una solución técnica funcional en 48 horas.
+          </p>
+          <div class="card-bottom" style="margin-top: 1rem;">
+            <div class="event-tags">
+              <span>Hackatón</span> <span>Trabajo en Equipo</span> <span>Prototipado Rápido</span> <span>UMA</span>
+            </div>
+            <a href="html/eventos/III_malackaton.html" class="card-btn">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <p>© 2026 Cristian Racero Romero · Todos los derechos reservados.</p>
   </footer>
+
+  <!-- SCRIPT BUSCADOR GLOBAL ACTUALIZADO (PROYECTOS, EVENTOS, ARTÍCULOS) -->
+  <script>
+    const searchableContent = [
+      {
+        title: "Linux IPTV Player",
+        type: "Proyecto",
+        desc: "Reproductor nativo en Python/PyQt5 con libmpv, VA-API y reconexión HLS.",
+        url: "html/proyectos/proyecto-iptv.html",
+        keywords: "python pyqt5 libmpv va-api hls m3u streaming reproductor video multimedia desktop"
+      },
+      {
+        title: "Simulador Estocástico del Mundial 2026",
+        type: "Proyecto",
+        desc: "Pipeline predictivo con XGBoost Regressor y modelado de Poisson en SciPy.",
+        url: "html/proyectos/proyecto-simuladorMundial.html",
+        keywords: "python machine learning xgboost scipy poisson futbol mundial ia estocastico"
+      },
+      {
+        title: "Sistema de Parking Automático",
+        type: "Proyecto",
+        desc: "Controlador físico en C/C++ sobre Arduino con sensores ultrasónicos HC-SR04.",
+        url: "html/proyectos/proyecto-parking.html",
+        keywords: "arduino c c++ ultrasonidos hc-sr04 servo hardware embebido parking"
+      },
+      {
+        title: "Plugin de Digitación para Sibelius",
+        type: "Proyecto",
+        desc: "Automatización de reglas instrumentales y armónicas para corneta (Do/Reb).",
+        url: "https://github.com/200620132017/sibelius-fingering-cornet.git",
+        keywords: "musica sibelius manuscript plugin algoritmia corneta digitacion"
+      },
+      {
+        title: "III Malackathon 2026",
+        type: "Evento / Hackatón",
+        desc: "Competición de desarrollo de software y prototipado rápido en la ETSII UMA.",
+        url: "html/eventos/III_malackaton.html",
+        keywords: "malackathon hackaton evento uma competicion prototipado octubre 2026"
+      },
+      {
+        title: "¿Puede la IA crear arte?",
+        type: "Artículo",
+        desc: "Ensayo sobre autoría, modelos generativos musicales (MusicLM, MuseNet) y estética algorítmica.",
+        url: "html/articulos.html",
+        keywords: "articulo inteligencia artificial ia arte musica zenodo publications"
+      },
+      {
+        title: "Currículum Vitae (CV)",
+        type: "Documento",
+        desc: "Grado en Ingeniería Informática, stack técnico y descarga en PDF multipágina.",
+        url: "html/cv.html",
+        keywords: "cv curriculum experiencia educacion habilidades pdf uma trabajo"
+      },
+      {
+        title: "Canales de Contacto",
+        type: "Contacto",
+        desc: "Email oficial, GitHub y red profesional en LinkedIn.",
+        url: "html/redes.html",
+        keywords: "contacto email redes correo github linkedin"
+      }
+    ];
+
+    const searchInput = document.getElementById('site-search');
+    const searchResults = document.getElementById('search-results');
+    const clearBtn = document.getElementById('clear-search');
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) {
+        searchResults.style.display = 'none';
+        searchResults.innerHTML = '';
+        clearBtn.style.display = 'none';
+        return;
+      }
+
+      clearBtn.style.display = 'block';
+      const matches = searchableContent.filter(item => 
+        item.title.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q) ||
+        item.keywords.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<p class="no-results">No se encontraron resultados para "${q}".</p>`;
+      } else {
+        searchResults.innerHTML = matches.map(m => `
+          <a href="${m.url}" class="search-result-item">
+            <div class="result-header">
+              <span class="result-title">${m.title}</span>
+              <span class="result-tag">${m.type}</span>
+            </div>
+            <p class="result-desc">${m.desc}</p>
+          </a>
+        `).join('');
+      }
+      searchResults.style.display = 'block';
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchResults.style.display = 'none';
+      clearBtn.style.display = 'none';
+      searchInput.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-section')) {
+        searchResults.style.display = 'none';
+      }
+    });
+  </script>
 
 </body>
 </html>

@@ -3,365 +3,722 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Currículum · Cristian Racero</title>
-
+  <title>Currículum · Cristian Racero Romero</title>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/cv.css">
-</head>
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .cv-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.8rem;
+    }
+    .cv-title {
+      color: var(--azure-primary);
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px solid var(--azure-light);
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .cv-item {
+      margin-bottom: 1.5rem;
+    }
+    .cv-item:last-child {
+      margin-bottom: 0;
+    }
+    .cv-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .cv-header-row h3 {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+    .cv-header-row h3 a {
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .cv-header-row h3 a:hover {
+      color: var(--azure-primary);
+    }
+    .cv-tag-date {
+      color: var(--azure-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .cv-sub {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .cv-ul {
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+    .cv-ul li {
+      margin-bottom: 0.4rem;
+    }
+    .cv-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+    .cv-info-grid strong {
+      color: var(--text-primary);
+    }
 
+    /* ESTILOS DE BARRAS DE NIVEL DE COMPETENCIAS */
+    .skills-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .skill-category-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+      border-left: 3px solid var(--azure-primary);
+      padding-left: 0.5rem;
+    }
+    .skill-bars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.8rem 1.8rem;
+    }
+    .skill-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .skill-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .skill-bar-header strong {
+      color: var(--text-primary);
+    }
+    .skill-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--azure-light);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--azure-primary);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+  </style>
+</head>
 <body>
 
-  <!-- Foto superior -->
-  <div class="top-photo">
-    <img src="../img/logo.png" alt="Foto de Cristian" class="profile-photo">
-  </div>
+  <header class="top-header">
+    <div class="profile-avatar-box">
+      <img src="../img/index/miFoto.jpg" alt="Cristian Racero Romero" class="profile-avatar">
+    </div>
 
-  <!-- Menú -->
-  <nav>
-    <a href="../index.html">INICIO</a>
-    <a href="../html/proyectos.html">PROYECTOS</a>
-    <a href="../html/articulos.html">ARTÍCULOS</a>
-    <a href="cv.html" class="active">CV</a>
-    <a href="redes.html">REDES SOCIALES</a>
-  </nav>
+    <nav class="nav-menu">
+      <a href="../index.html">INICIO</a>
+      <a href="proyectos.html">PROYECTOS</a>
+      <a href="articulos.html">ARTÍCULOS</a>
+      <a href="cv.html" class="active">CV</a>
+      <a href="redes.html">REDES SOCIALES</a>
+    </nav>
+  </header>
 
-  <!-- Contenido principal -->
-  <section class="cv-container">
+  <main class="main-container">
 
-    <h1 class="cv-title">CURRÍCULUM</h1>
-
-    <!-- Botón descargar PDF -->
-    <button id="download-pdf" class="pdf-btn">Descargar CV en PDF</button>
-    (Recomendable descargar desde PC)
-
-    <!-- Perfil con foto a la izquierda -->
-    <div class="cv-profile">
-      <img src="miFoto.jpg" alt="Foto de Cristian" class="cv-photo">
-      <div class="cv-profile-text">
-        <h2>Perfil profesional</h2>
-        <p>Estudiante de Ingeniería Informática en la Universidad de Málaga (UMA) con un perfil enfocado en <strong>desarrollo de software, sistemas, algoritmos e inteligencia artificial</strong>. Me caracterizo por mi mentalidad analítica, constancia y una fuerte capacidad de aprendizaje autónomo para abordar proyectos técnicos complejos.</p>
-        <p>Apasionado por comprender la arquitectura interna del software y la integración con el hardware, desarrollo proyectos que abarcan desde aplicaciones nativas para Linux y modelos estocásticos de machine learning hasta sistemas embebidos con microcontroladores, priorizando siempre la eficiencia, la modularidad y el código limpio.</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+      <div>
+        <h1 class="main-title-glow" style="margin: 0; text-align: left; font-size: 2.2rem;">Currículum <span class="title-highlight">Vitae</span></h1>
+        <p style="color: var(--text-secondary); margin-top: 0.3rem;">Estudiante de Grado en Ingeniería Informática · Universidad de Málaga</p>
       </div>
+      <button id="download-pdf" class="btn btn-primary">
+        <i class="fa-solid fa-file-pdf"></i> Descargar CV en PDF
+      </button>
     </div>
 
-    <!-- Datos personales -->
-    <div class="cv-card">
-      <h2>Datos personales</h2>
-      <p><strong>Nombre:</strong> Cristian Racero Romero</p>
-      <p><strong>Ubicación:</strong> Alcalá del Valle, Cádiz (Disponibilidad en Málaga)</p>
-      <p><strong>Email:</strong> <a href="mailto:cristianracerorome@gmail.com" style="color: inherit;">cristianracerorome@gmail.com</a></p>
-      <p><strong>Web & Portafolio:</strong> <a href="https://cristianracero.github.io" target="_blank" style="color: inherit;">cristianracero.github.io</a></p>
-      <p><strong>Permiso de conducir:</strong> B</p>
-      <p><strong>Idiomas:</strong> Español (Nativo) · Inglés (B1 - Lectura fluida de documentación técnica y especificaciones)</p>
-    </div>
+    <!-- Perfil -->
+    <section class="cv-card">
+      <h2 class="cv-title"><i class="fa-solid fa-user"></i> Perfil Profesional</h2>
+      <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
+        Estudiante de Ingeniería Informática en la Universidad de Málaga (UMA) con un perfil enfocado en desarrollo de software, sistemas, algoritmos e inteligencia artificial. Me caracterizo por mi mentalidad analítica, constancia y una fuerte capacidad de aprendizaje autónomo para abordar proyectos técnicos complejos. Apasionado por comprender la arquitectura interna del software y la integración eficiente con el hardware, priorizando siempre la modularidad, el rendimiento y el código limpio.
+      </p>
+      <div class="cv-info-grid">
+        <div><strong>Ubicación:</strong> Alcalá del Valle, Cádiz (Disponibilidad en Málaga)</div>
+        <div><strong>Email:</strong> cristianracerorome@gmail.com</div>
+        <div><strong>Portafolio:</strong> cristianracero.github.io</div>
+        <div><strong>Permiso de conducir:</strong> B ·<br> <strong>Idiomas:</strong> Español (Nativo), Inglés (B1)</div>
+      </div>
+    </section>
 
-    <!-- Experiencia / Proyectos -->
-    <div class="cv-card">
-      <h2>Proyectos destacados de ingeniería</h2>
+    <!-- Educación -->
+    <section class="cv-card">
+      <h2 class="cv-title"><i class="fa-solid fa-graduation-cap"></i> Formación Académica</h2>
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3>Grado en Ingeniería Informática</h3>
+          <span class="cv-tag-date">En curso</span>
+        </div>
+        <div class="cv-sub">Universidad de Málaga (UMA) · Escuela Técnica Superior de Ingeniería Informática</div>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Orientación e intereses: Inteligencia Artificial, Algoritmia Avanzada, Estructuras de Datos y Desarrollo de Software.
+        </p>
+      </div>
+    </section>
 
-      <h3>Linux IPTV Player</h3>
-      <p><strong>Aplicación de Escritorio / Streaming Multimedia · Proyecto personal</strong></p>
-      <ul>
-        <li>Desarrollo de un reproductor IPTV nativo para Linux enfocado en estabilidad, baja latencia y uso eficiente de recursos.</li>
-        <li>Integración del motor multimedia <code>libmpv</code> con soporte de decodificación acelerada por hardware (VA-API / NVDEC).</li>
-        <li>Implementación de un sistema de búfer dinámico y reconexión automática tolerante a cortes en streams en directo (HLS/H.264).</li>
-        <li>Construcción de una interfaz gráfica reactiva con <strong>PyQt5</strong>, parser de listas M3U complejas con filtrado instantáneo y generación de lanzador de escritorio <code>.desktop</code>.</li>
+    <!-- Habilidades con Barras de Nivel -->
+    <section class="cv-card">
+      <h2 class="cv-title"><i class="fa-solid fa-gears"></i> Competencias Técnicas</h2>
+      
+      <div class="skills-container">
+
+        <!-- Lenguajes de Programación -->
+        <div>
+          <div class="skill-category-title">Lenguajes de Programación</div>
+          <div class="skill-bars-grid">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Python</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 40%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>C / C++</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Java</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>SQL</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 60%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>HTML5 / CSS3</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 65%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sistemas & Herramientas -->
+        <div>
+          <div class="skill-category-title">Sistemas & Herramientas</div>
+          <div class="skill-bars-grid">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Linux (Ubuntu, Bash)</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 60%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Git / GitHub</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Arduino (Embebidos / C++)</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 40%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>VS Code / IntelliJ IDEA</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fundamentos de Ingeniería -->
+        <div>
+          <div class="skill-category-title">Fundamentos de Ingeniería</div>
+          <div class="skill-bars-grid">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Programación Orientada a Objetos</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Estructuras de Datos</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Diseño de Algoritmos</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Diseño de Aplicaciones</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header"><strong>Metodologías Ágiles</strong></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOFT SKILLS -->
+    <section class="cv-card">
+      <h2 class="cv-title"><i class="fa-solid fa-brain"></i> Habilidades Blandas</h2>
+
+      <!-- Trabajo en Equipo y Colaboración -->
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3>Trabajo en Equipo y Colaboración Técnica</h3>
+          <span class="cv-tag-date">Alta Capacidad</span>
+        </div>
+        <div class="cv-sub">Coordinación en entornos universitarios y hackatones</div>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Facilidad para integrarme en equipos multidisciplinares, aportar soluciones constructivas y colaborar en el desarrollo coordinado de proyectos de software mediante control de versiones y revisión de código.
+        </p>
+      </div>
+
+      <!-- Resolución de Problemas y Pensamiento Analítico -->
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3>Resolución Analítica de Problemas</h3>
+          <span class="cv-tag-date">Pensamiento Crítico</span>
+        </div>
+        <div class="cv-sub">Enfoque de primeros principios</div>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Mentalidad orientada a descomponer problemas complejos en componentes manejables, diagnosticando fallos de rendimiento o errores lógicos desde la raíz y diseñando soluciones optimizadas.
+        </p>
+      </div>
+
+      <!-- Aprendizaje Autónomo y Curiosidad Técnica -->
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3>Aprendizaje Autónomo y Curiosidad</h3>
+          <span class="cv-tag-date">Autoaprendizaje</span>
+        </div>
+        <div class="cv-sub">Investigación y adopción de nuevas tecnologías</div>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Habilidad para explorar, asimilar y aplicar rápidamente nuevas herramientas, librerías y documentación técnica sin supervisión directa, impulsando proyectos personales de alto rendimiento.
+        </p>
+      </div>
+
+      <!-- Comunicación Efectiva -->
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3>Comunicación Asertiva y Documentación</h3>
+          <span class="cv-tag-date">Claridad y Rigor</span>
+        </div>
+        <div class="cv-sub">Transmisión clara de conceptos técnicos</div>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Capacidad para explicar conceptos computacionales, algoritmos y decisiones de arquitectura de manera clara y concisa, manteniendo código limpio y documentación estructurada.
+        </p>
+      </div>
+
+      <!-- Perseverancia y Responsabilidad -->
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3>Perseverancia y Gestión del Tiempo</h3>
+          <span class="cv-tag-date">Compromiso</span>
+        </div>
+        <div class="cv-sub">Orientación a resultados bajo presión</div>
+        <p style="color: var(--text-secondary); font-size: 0.93rem;">
+          Constancia y sentido de responsabilidad para cumplir plazos exigentes, manteniendo la calidad y el rigor técnico incluso ante bloqueos o imprevistos durante el desarrollo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section class="cv-card">
+      <h2 class="cv-title"><i class="fa-solid fa-diagram-project"></i> Proyectos Destacados</h2>
+
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3><a href="proyectos/proyecto-iptv.html">Linux IPTV Player <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 0.2rem;"></i></a></h3>
+          <span class="cv-tag-date">Python · PyQt5 · libmpv · Linux</span>
+        </div>
+        <div class="cv-sub">Aplicación de Escritorio / Streaming Multimedia · Proyecto personal</div>
+        <ul class="cv-ul">
+          <li>Desarrollo de un reproductor IPTV nativo para Linux enfocado en estabilidad, baja latencia y uso eficiente de recursos.</li>
+          <li>Integración del motor multimedia <code>libmpv</code> con soporte de decodificación acelerada por hardware (VA-API / NVDEC).</li>
+          <li>Implementación de un sistema de búfer dinámico y reconexión automática tolerante a cortes en streams en directo (HLS/H.264).</li>
+          <li>Construcción de una interfaz gráfica reactiva con PyQt5, parser de listas M3U complejas con filtrado instantáneo y generación de lanzador de escritorio <code>.desktop</code>.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3><a href="proyectos/proyecto-simuladorMundial.html">Simulador Estocástico del Mundial 2026 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 0.2rem;"></i></a></h3>
+          <span class="cv-tag-date">Python · XGBoost · SciPy · Pandas</span>
+        </div>
+        <div class="cv-sub">Inteligencia Artificial / Machine Learning · Proyecto personal</div>
+        <ul class="cv-ul">
+          <li>Diseño de un pipeline predictivo en Python para estimación de goles esperados a partir de registros históricos de rendimiento.</li>
+          <li>Entrenamiento de modelos con XGBoost Regressor y modelado probabilístico mediante distribuciones de Poisson con SciPy.</li>
+          <li>Control de sobreajuste mediante anclaje estructural al Ranking FIFA y simulación en cascada del torneo aplicando ruido gaussiano y resolución estocástica de prórrogas/penaltis.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3><a href="proyectos/proyecto-parking.html">Sistema de Parking Inteligente <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 0.2rem;"></i></a></h3>
+          <span class="cv-tag-date">Arduino · C/C++ · HC-SR04 · FSM</span>
+        </div>
+        <div class="cv-sub">Sistemas Embebidos & Electrónica · Proyecto personal</div>
+        <ul class="cv-ul">
+          <li>Desarrollo de un controlador embebido sobre plataforma Arduino (C/C++) para gestión de accesos y presencia vehicular.</li>
+          <li>Procesamiento de señales en tiempo real mediante sensores ultrasónicos (HC-SR04) para detección precisa de proximidad.</li>
+          <li>Control determinista de actuadores (servomotores) para apertura y cierre de barrera con señalización de estados mediante indicadores LED.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-header-row">
+          <h3><a href="https://github.com/200620132017/sibelius-fingering-cornet.git" target="_blank">Plugin de Digitación Automática para Sibelius (Do/Re♭) <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 0.2rem;"></i></a></h3>
+          <span class="cv-tag-date">ManuScript · Algoritmia</span>
+        </div>
+        <div class="cv-sub">Automatización Algorítmica · Proyecto personal</div>
+        <ul class="cv-ul">
+          <li>Diseño e implementación integral de un plugin para el software de notación musical Sibelius que automatiza la anotación de digitaciones mecánicas.</li>
+          <li>Modelado de reglas y lógica musical compleja transformadas en algoritmos de ejecución eficiente sobre el árbol de datos de partituras.</li>
+          <li>Reducción sustancial del tiempo manual requerido por compositores y arreglistas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Competencias Profesionales -->
+    <section class="cv-card">
+      <h2 class="cv-title"><i class="fa-solid fa-check-double"></i> Competencias Profesionales</h2>
+      <ul class="cv-ul">
+        <li>Capacidad de aprendizaje y resolución analítica y autónoma.</li>
+        <li>Rigor en el diseño de arquitecturas eficientes, modulares y tolerantes a fallos.</li>
+        <li>Trabajo en equipo y adaptabilidad técnica a nuevos entornos de desarrollo.</li>
+        <li>Constancia, sentido de la responsabilidad y perseverancia ante retos complejos.</li>
       </ul>
+    </section>
 
-      <h3>Simulador Estocástico del Mundial 2026</h3>
-      <p><strong>Inteligencia Artificial / Machine Learning · Proyecto personal</strong></p>
-      <ul>
-        <li>Diseño de un pipeline predictivo en <strong>Python</strong> para estimación de goles esperados a partir de registros históricos de rendimiento.</li>
-        <li>Entrenamiento de modelos con <strong>XGBoost Regressor</strong> y modelado probabilístico mediante distribuciones de Poisson con <strong>SciPy</strong>.</li>
-        <li>Control de sobreajuste mediante anclaje estructural al Ranking FIFA y simulación en cascada del torneo aplicando ruido gaussiano y resolución estocástica de prórrogas/penaltis.</li>
-      </ul>
+  </main>
 
-      <h3>Sistema de Parking Inteligente</h3>
-      <p><strong>Sistemas Embebidos & Electrónica · Proyecto personal</strong></p>
-      <ul>
-        <li>Desarrollo de un controlador embebido sobre plataforma <strong>Arduino (C/C++)</strong> para gestión de accesos y presencia vehicular.</li>
-        <li>Procesamiento de señales en tiempo real mediante sensores ultrasónicos (HC-SR04) para detección precisa de proximidad.</li>
-        <li>Control determinista de actuadores (servomotores) para apertura y cierre de barrera con señalización de estados mediante matrices/indicadores LED.</li>
-      </ul>
-
-      <h3><a href="https://github.com/200620132017/sibelius-fingering-cornet.git" style="text-decoration: none; color: inherit;">Plugin de Digitación Automática para Sibelius (Do/Re♭)</a></h3>
-      <p><strong>Automatización Algorítmica · Proyecto personal</strong></p>
-      <ul>
-        <li>Diseño e implementación integral de un plugin para el software de notación musical Sibelius que automatiza la anotación de digitaciones.</li>
-        <li>Modelado de reglas y lógica musical compleja transformadas en algoritmos de ejecución eficiente sobre el árbol de datos de partituras.</li>
-        <li>Reducción sustancial del tiempo manual requerido por compositores y arreglistas.</li>
-      </ul>
-
-      <h3><a href="https://200620132017.github.io/cristianracero.github.io/index.html" style="text-decoration: none; color: inherit;">Plataforma Web Personal & Portafolio</a></h3>
-      <p><strong>Desarrollo Web & Despliegue · Proyecto personal</strong></p>
-      <ul>
-        <li>Diseño y desarrollo integral de un sitio web modular con HTML5 y CSS3 desde cero, inspirado visualmente en circuitos electrónicos (PCB).</li>
-        <li>Implementación de generador de CV a PDF desde el navegador y configuración de integración/despliegue continuo con Git y GitHub Pages.</li>
-      </ul>
-    </div>
-
-    <!-- Formación -->
-    <div class="cv-card">
-      <h2>Formación académica</h2>
-      <p><strong>Grado en Ingeniería Informática</strong> — Universidad de Málaga (UMA) *(En curso)*</p>
-      <p>Orientación e intereses: Inteligencia Artificial, Algoritmia Avanzada, Sistemas Operativos, Arquitectura de Computadores y Desarrollo de Software.</p>
-    </div>
-
-    <!-- Habilidades técnicas -->
-    <div class="cv-card">
-      <h2>Habilidades técnicas</h2>
-      <ul>
-        <li><strong>Lenguajes de programación:</strong> Python · C · C++ · Java · SQL · HTML5 · CSS3 · JavaScript</li>
-        <li><strong>Machine Learning & Datos:</strong> XGBoost · SciPy · NumPy · Modelado Estocástico · Pandas</li>
-        <li><strong>Sistemas & Hardware:</strong> Linux (Ubuntu / Arch Linux, Bash, administración) · Arduino (Microcontroladores, sensores y servos)</li>
-        <li><strong>Librerías & Multimedia:</strong> PyQt5 · libmpv / mpv API · Protocolos de Streaming (HLS, M3U)</li>
-        <li><strong>Herramientas y Entornos:</strong> Git · GitHub · Visual Studio Code · IntelliJ IDEA</li>
-        <li><strong>Fundamentos de Ingeniería:</strong> Algoritmos y Estructuras de Datos · Programación Orientada a Objetos · Arquitectura de Computadores · Sistemas Operativos</li>
-      </ul>
-    </div>
-
-    <!-- Habilidades blandas -->
-    <div class="cv-card">
-      <h2>Competencias profesionales</h2>
-      <ul>
-        <li>Capacidad de aprendizaje y resolución analítica y autónoma</li>
-        <li>Rigor en el diseño de arquitecturas eficientes y tolerancia a fallos</li>
-        <li>Trabajo en equipo y adaptabilidad técnica</li>
-        <li>Constancia, sentido de responsabilidad y perseverancia</li>
-      </ul>
-    </div>
-
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    © 2026 Cristian Racero
+  <footer class="main-footer">
+    <p>© 2026 Cristian Racero Romero · Todos los derechos reservados.</p>
   </footer>
 
-  <!-- =======================================================
-       PLANTILLA DE ALTA FIDELIDAD PARA GENERACIÓN MULTIPÁGINA
-       ======================================================= -->
-  <div id="cv-pdf" style="
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 800px;
-    background: #ffffff;
-    padding: 45px 50px;
-    transform: translateY(-300vh);
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #1a1a1a;
-    line-height: 1.5;
-    font-size: 13px;
-    box-sizing: border-box;
-  ">
+  <!-- PLANTILLA PDF DIVIDIDA EN PÁGINAS EXACTAS (PÁGINA 1 Y PÁGINA 2) -->
+  <div id="cv-pdf-container" style="position: fixed; top: 0; left: -9999px; width: 800px;">
+    
+    <!-- PÁGINA 1 -->
+    <div id="cv-page-1" style="
+      width: 800px;
+      height: 1130px;
+      background: #ffffff;
+      padding: 26px 36px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.35;
+      font-size: 10.5px;
+      box-sizing: border-box;
+      overflow: hidden;
+    ">
+      <h1 style="font-size: 20px; margin: 0 0 2px 0; color: #0284c7; text-transform: uppercase; font-weight: 800;">Cristian Racero Romero</h1>
+      <p style="margin: 0; font-weight: 600; color: #334155; font-size: 11.5px;">Estudiante de Grado en Ingeniería Informática · Universidad de Málaga (UMA)</p>
+      
+      <div style="margin-top: 5px; padding: 4px 0; border-top: 2px solid #0284c7; border-bottom: 1px solid #cbd5e1; font-size: 10px; color: #475569; display: flex; flex-wrap: wrap; gap: 8px;">
+        <span><strong>Ubicación:</strong> Alcalá del Valle (Cádiz) / Málaga</span>
+        <span><strong>Email:</strong> cristianracerorome@gmail.com</span>
+        <span><strong>Portafolio:</strong> cristianracero.github.io</span>
+        <span><strong>Permiso:</strong> B</span>
+        <span><strong>Idiomas:</strong> Español (Nativo), Inglés (B1)</span>
+      </div>
 
-    <!-- CABECERA -->
-    <h1 style="font-size: 28px; margin: 0 0 4px 0; color: #0b192c; text-transform: uppercase; letter-spacing: 0.5px;">
-      Cristian Racero Romero
-    </h1>
-    <p style="margin: 0; font-weight: 600; color: #2563eb; font-size: 15px;">
-      Estudiante de Grado en Ingeniería Informática · Universidad de Málaga
-    </p>
+      <div style="margin-top: 7px;">
+        <h2 style="font-size: 11.5px; margin: 0 0 3px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Perfil Profesional</h2>
+        <p style="margin: 0; text-align: justify; color: #334155; font-size: 10px; line-height: 1.35;">
+          Estudiante de Ingeniería Informática con sólida base matemática, analítica y computacional. Enfoque práctico en ingeniería de software, desarrollo nativo en Linux, algoritmos, streaming multimedia y modelado con machine learning.
+        </p>
+      </div>
 
-    <!-- BARRA DE CONTACTO -->
-    <div style="margin-top: 10px; padding: 8px 0; border-top: 2px solid #0b192c; border-bottom: 1px solid #cbd5e1; font-size: 12px; color: #475569; display: flex; flex-wrap: wrap; gap: 15px;">
-      <span><strong>Ubicación:</strong> Alcalá del Valle, Cádiz</span>
-      <span><strong>Email:</strong> cristianracerorome@gmail.com</span>
-      <span><strong>Portafolio:</strong> cristianracero.github.io</span>
-      <span><strong>Permiso:</strong> B</span>
-      <span><strong>Inglés:</strong> B1</span>
+      <div style="margin-top: 7px;">
+        <h2 style="font-size: 11.5px; margin: 0 0 3px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Formación Académica</h2>
+        <div style="display: flex; justify-content: space-between; font-size: 10px;">
+          <strong>Grado en Ingeniería Informática</strong>
+          <span style="color: #64748b;">En curso</span>
+        </div>
+        <p style="margin: 1px 0 0 0; color: #475569; font-size: 9.5px;">Universidad de Málaga (UMA) · Escuela Técnica Superior de Ingeniería Informática</p>
+        <p style="margin: 1px 0 0 0; color: #475569; font-size: 9.5px;">Orientación e intereses: Inteligencia Artificial, Algoritmia Avanzada, Estructuras de Datos y Desarrollo de Software.</p>
+      </div>
+
+      <div style="margin-top: 7px;">
+        <h2 style="font-size: 11.5px; margin: 0 0 4px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Competencias Técnicas</h2>
+        
+        <!-- Lenguajes -->
+        <div style="margin-bottom: 2px; font-size: 9.5px; font-weight: bold; color: #0f172a; border-left: 2px solid #0284c7; padding-left: 4px;">Lenguajes de Programación</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 9px; margin-bottom: 4px;">
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Python</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 40%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>C / C++</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 80%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Java</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 70%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>SQL</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 60%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>HTML5 / CSS3</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 65%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+        </div>
+
+        <!-- Sistemas -->
+        <div style="margin-bottom: 2px; font-size: 9.5px; font-weight: bold; color: #0f172a; border-left: 2px solid #0284c7; padding-left: 4px;">Sistemas & Herramientas</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 9px; margin-bottom: 4px;">
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Linux (Ubuntu, Bash)</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 60%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Git / GitHub</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 80%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Arduino (Embebidos / C++)</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 40%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>VS Code / IntelliJ IDEA</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 90%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+        </div>
+
+        <!-- Fundamentos -->
+        <div style="margin-bottom: 2px; font-size: 9.5px; font-weight: bold; color: #0f172a; border-left: 2px solid #0284c7; padding-left: 4px;">Fundamentos de Ingeniería</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 9px;">
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Programación Orientada a Objetos</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 70%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Estructuras de Datos</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 75%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Diseño de Algoritmos</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 85%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Diseño de Aplicaciones</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 90%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+          <div>
+            <div style="margin-bottom: 1px;"><strong>Metodologías Ágiles</strong></div>
+            <div style="width: 100%; height: 3px; background: #e0f2fe; border-radius: 4px;"><div style="width: 80%; height: 100%; background: #0284c7; border-radius: 4px;"></div></div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- PERFIL -->
-    <div style="margin-top: 20px;">
-      <h2 style="font-size: 15px; margin: 0 0 6px 0; text-transform: uppercase; color: #0b192c; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; letter-spacing: 0.5px;">
-        Perfil Profesional
-      </h2>
-      <p style="margin: 0; text-align: justify; color: #334155;">
-        Estudiante de Ingeniería Informática con sólida base analítica y especial interés en <strong>desarrollo de software, sistemas, algoritmos e inteligencia artificial</strong>. Orientado a la resolución técnica de problemas y con alta autonomía en el aprendizaje y aplicación de nuevas tecnologías. Capacidad probada en la concepción y desarrollo integral de soluciones que unen software nativo, modelos de machine learning y sistemas embebidos, priorizando rendimiento, código limpio y robustez.
-      </p>
-    </div>
+    <!-- PÁGINA 2 -->
+    <div id="cv-page-2" style="
+      width: 800px;
+      height: 1130px;
+      background: #ffffff;
+      padding: 26px 36px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.35;
+      font-size: 10.5px;
+      box-sizing: border-box;
+      overflow: hidden;
+    ">
+      <!-- HABILIDADES BLANDAS EN PÁGINA 2 -->
+      <div>
+        <h2 style="font-size: 11.5px; margin: 0 0 4px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Habilidades Blandas</h2>
 
-    <!-- EDUCACIÓN -->
-    <div style="margin-top: 22px;">
-      <h2 style="font-size: 15px; margin: 0 0 6px 0; text-transform: uppercase; color: #0b192c; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; letter-spacing: 0.5px;">
-        Formación Académica
-      </h2>
-      <div style="display: flex; justify-content: space-between; align-items: baseline;">
-        <strong>Grado en Ingeniería Informática</strong>
-        <span style="color: #64748b; font-size: 12px;">En curso</span>
-      </div>
-      <p style="margin: 2px 0 0 0; color: #475569;">Universidad de Málaga (UMA) · Escuela Técnica Superior de Ingeniería Informática</p>
-      <p style="margin: 3px 0 0 0; font-size: 12px; color: #64748b;">
-        Áreas de especial enfoque: Algoritmia, Estructura de Computadores, Sistemas Operativos, Machine Learning y Arquitectura de Software.
-      </p>
-    </div>
-
-    <!-- HABILIDADES TÉCNICAS -->
-    <div style="margin-top: 22px;">
-      <h2 style="font-size: 15px; margin: 0 0 8px 0; text-transform: uppercase; color: #0b192c; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; letter-spacing: 0.5px;">
-        Habilidades Técnicas
-      </h2>
-      <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
-        <tr>
-          <td style="padding: 3px 0; width: 28%; font-weight: bold; color: #1e293b;">Lenguajes de programación:</td>
-          <td style="padding: 3px 0; color: #334155;">Python, C, C++, Java, SQL, HTML5, CSS3, JavaScript</td>
-        </tr>
-        <tr>
-          <td style="padding: 3px 0; font-weight: bold; color: #1e293b;">Machine Learning & Datos:</td>
-          <td style="padding: 3px 0; color: #334155;">XGBoost, SciPy, NumPy, Modelado Estocástico y Probabilístico</td>
-        </tr>
-        <tr>
-          <td style="padding: 3px 0; font-weight: bold; color: #1e293b;">Sistemas & Hardware:</td>
-          <td style="padding: 3px 0; color: #334155;">Linux (Administración, entorno POSIX, Bash), Arduino, Sensores / Actuadores</td>
-        </tr>
-        <tr>
-          <td style="padding: 3px 0; font-weight: bold; color: #1e293b;">Librerías & Frameworks:</td>
-          <td style="padding: 3px 0; color: #334155;">PyQt5, libmpv (integración C/Python), protocolos multimedia (HLS, M3U)</td>
-        </tr>
-        <tr>
-          <td style="padding: 3px 0; font-weight: bold; color: #1e293b;">Herramientas & Flujo:</td>
-          <td style="padding: 3px 0; color: #334155;">Git, GitHub, VS Code, IntelliJ IDEA, Makefiles / Compilación</td>
-        </tr>
-      </table>
-    </div>
-
-    <!-- PROYECTOS DESTACADOS -->
-    <div style="margin-top: 22px;">
-      <h2 style="font-size: 15px; margin: 0 0 10px 0; text-transform: uppercase; color: #0b192c; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; letter-spacing: 0.5px;">
-        Proyectos de Ingeniería Destacados
-      </h2>
-
-      <!-- Proyecto: Linux IPTV Player -->
-      <div style="margin-bottom: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <h3 style="margin: 0; font-size: 13.5px; color: #0f172a;">Linux IPTV Player — Reproductor Nativo de Alto Rendimiento</h3>
-          <span style="font-size: 11.5px; color: #64748b; font-weight: bold;">Python · PyQt5 · libmpv · VA-API</span>
+        <div style="margin-bottom: 3px;">
+          <div style="display: flex; justify-content: space-between;">
+            <strong style="font-size: 10px; color: #0f172a;">Trabajo en Equipo y Colaboración Técnica</strong>
+            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Alta Capacidad</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Coordinación en entornos universitarios y hackatones</div>
+          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
+            Facilidad para integrarme en equipos multidisciplinares, aportar soluciones constructivas y colaborar en el desarrollo coordinado de proyectos de software mediante control de versiones y revisión de código.
+          </p>
         </div>
-        <ul style="margin: 4px 0 0 0; padding-left: 20px; color: #334155; font-size: 12.5px;">
-          <li>Diseño e implementación de un reproductor IPTV de escritorio para entornos Linux, enfocado en bajo consumo de CPU y latencia reducida.</li>
-          <li>Integración del motor <code>libmpv</code> mediante bindings C-Python, configurando decodificación por hardware (VA-API/NVDEC) para cero caídas de frames.</li>
-          <li>Implementación de arquitectura de búfer elástico y reconexión automática tolerante a cortes en streams HLS en directo.</li>
-          <li>Desarrollo de interfaz gráfica en PyQt5 con parser concurrente de listas M3U complejas y buscador en tiempo real.</li>
+
+        <div style="margin-bottom: 3px;">
+          <div style="display: flex; justify-content: space-between;">
+            <strong style="font-size: 10px; color: #0f172a;">Resolución Analítica de Problemas</strong>
+            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Pensamiento Crítico</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Enfoque de primeros principios</div>
+          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
+            Mentalidad orientada a descomponer problemas complejos en componentes manejables, diagnosticando fallos de rendimiento o errores lógicos desde la raíz y diseñando soluciones optimizadas.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 3px;">
+          <div style="display: flex; justify-content: space-between;">
+            <strong style="font-size: 10px; color: #0f172a;">Aprendizaje Autónomo y Curiosidad</strong>
+            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Autoaprendizaje</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Investigación y adopción de nuevas tecnologías</div>
+          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
+            Habilidad para explorar, asimilar y aplicar rápidamente nuevas herramientas, librerías y documentación técnica sin supervisión directa, impulsando proyectos personales de alto rendimiento.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 3px;">
+          <div style="display: flex; justify-content: space-between;">
+            <strong style="font-size: 10px; color: #0f172a;">Comunicación Asertiva y Documentación</strong>
+            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Claridad y Rigor</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Transmisión clara de conceptos técnicos</div>
+          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
+            Capacidad para explicar conceptos computacionales, algoritmos y decisiones de arquitectura de manera clara y concisa, manteniendo código limpio y documentación estructurada.
+          </p>
+        </div>
+
+        <div style="margin-bottom: 3px;">
+          <div style="display: flex; justify-content: space-between;">
+            <strong style="font-size: 10px; color: #0f172a;">Perseverancia y Gestión del Tiempo</strong>
+            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Compromiso</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Orientación a resultados bajo presión</div>
+          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
+            Constancia y sentido de responsabilidad para cumplir plazos exigentes, manteniendo la calidad y el rigor técnico incluso ante bloqueos o imprevistos durante el desarrollo.
+          </p>
+        </div>
+      </div>
+
+      <!-- PROYECTOS DESTACADOS EN PÁGINA 2 -->
+      <div style="margin-top: 6px;">
+        <h2 style="font-size: 11.5px; margin: 0 0 4px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Proyectos Destacados</h2>
+
+        <div style="margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 10px; color: #0f172a;">Linux IPTV Player — Reproductor Nativo de Alto Rendimiento</h3>
+            <span style="font-size: 9px; color: #64748b; font-weight: bold;">Python · PyQt5 · libmpv</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Aplicación de Escritorio / Streaming Multimedia · Proyecto personal</div>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
+            <li>Desarrollo de un reproductor IPTV nativo para Linux enfocado en estabilidad, baja latencia y uso eficiente de recursos.</li>
+            <li>Integración del motor multimedia libmpv con soporte de decodificación acelerada por hardware (VA-API / NVDEC).</li>
+            <li>Implementación de un sistema de búfer dinámico y reconexión automática tolerante a cortes en streams en directo (HLS/H.264).</li>
+            <li>Construcción de una interfaz gráfica reactiva con PyQt5, parser de listas M3U complejas con filtrado instantáneo y generación de lanzador de escritorio .desktop.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 10px; color: #0f172a;">Simulador Estocástico del Mundial 2026</h3>
+            <span style="font-size: 9px; color: #64748b; font-weight: bold;">Python · XGBoost · SciPy</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Inteligencia Artificial / Machine Learning · Proyecto personal</div>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
+            <li>Diseño de un pipeline predictivo en Python para estimación de goles esperados a partir de registros históricos de rendimiento.</li>
+            <li>Entrenamiento de modelos con XGBoost Regressor y modelado probabilístico mediante distribuciones de Poisson con SciPy.</li>
+            <li>Control de sobreajuste mediante anclaje estructural al Ranking FIFA y simulación en cascada del torneo aplicando ruido gaussiano y resolución estocástica de prórrogas/penaltis.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 10px; color: #0f172a;">Sistema de Parking Inteligente</h3>
+            <span style="font-size: 9px; color: #64748b; font-weight: bold;">Arduino · C/C++ · HC-SR04</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Sistemas Embebidos & Electrónica · Proyecto personal</div>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
+            <li>Desarrollo de un controlador embebido sobre plataforma Arduino (C/C++) para gestión de accesos y presencia vehicular.</li>
+            <li>Procesamiento de señales en tiempo real mediante sensores ultrasónicos (HC-SR04) para detección precisa de proximidad.</li>
+            <li>Control determinista de actuadores (servomotores) para apertura y cierre de barrera con señalización de estados mediante indicadores LED.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 10px; color: #0f172a;">Plugin de Digitación Automática para Sibelius (Do/Re♭)</h3>
+            <span style="font-size: 9px; color: #64748b; font-weight: bold;">ManuScript · Algoritmia</span>
+          </div>
+          <div style="font-size: 9px; color: #475569; font-weight: 600;">Automatización Algorítmica · Proyecto personal</div>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
+            <li>Diseño e implementación integral de un plugin para el software de notación musical Sibelius que automatiza la anotación de digitaciones mecánicas.</li>
+            <li>Modelado de reglas y lógica musical compleja transformadas en algoritmos de ejecución eficiente sobre el árbol de datos de partituras.</li>
+            <li>Reducción sustancial del tiempo manual requerido por compositores y arreglistas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 6px;">
+        <h2 style="font-size: 11.5px; margin: 0 0 3px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Competencias Profesionales</h2>
+        <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
+          <li>Capacidad de aprendizaje y resolución analítica y autónoma.</li>
+          <li>Rigor en el diseño de arquitecturas eficientes, modulares y tolerantes a fallos.</li>
+          <li>Trabajo en equipo y adaptabilidad técnica a nuevos entornos de desarrollo.</li>
+          <li>Constancia, sentido de la responsabilidad y perseverancia ante retos complejos.</li>
         </ul>
       </div>
-
-      <!-- Proyecto: Simulador Mundial -->
-      <div style="margin-bottom: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <h3 style="margin: 0; font-size: 13.5px; color: #0f172a;">Simulador Estocástico del Mundial 2026</h3>
-          <span style="font-size: 11.5px; color: #64748b; font-weight: bold;">Python · XGBoost · SciPy</span>
-        </div>
-        <ul style="margin: 4px 0 0 0; padding-left: 20px; color: #334155; font-size: 12.5px;">
-          <li>Pipeline completo de Machine Learning para modelar y predecir los goles esperados (xG) en torneos internacionales.</li>
-          <li>Uso de regresores XGBoost combinados con distribuciones Poisson para reflejar la variabilidad intrínseca del juego.</li>
-          <li>Técnicas de regularización con anclaje estructural vía Ranking FIFA y motor estocástico en cascada con ruido gaussiano.</li>
-        </ul>
-      </div>
-
-      <!-- Proyecto: Parking Embebido -->
-      <div style="margin-bottom: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <h3 style="margin: 0; font-size: 13.5px; color: #0f172a;">Sistema de Control de Parking con Microcontrolador</h3>
-          <span style="font-size: 11.5px; color: #64748b; font-weight: bold;">Arduino · C/C++ · Sensores ultrasónicos</span>
-        </div>
-        <ul style="margin: 4px 0 0 0; padding-left: 20px; color: #334155; font-size: 12.5px;">
-          <li>Diseño de un sistema de control físico y lógico para automatización de barreras de acceso vehicular.</li>
-          <li>Programación en C/C++ para lectura continua y filtrado de señales de sensores HC-SR04 y control de micro-servos.</li>
-          <li>Lógica determinista para gestión de estados de presencia, apertura de seguridad y señalización luminosa de advertencia.</li>
-        </ul>
-      </div>
-
-      <!-- Proyecto: Plugin Sibelius -->
-      <div style="margin-bottom: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <h3 style="margin: 0; font-size: 13.5px; color: #0f172a;">Plugin de Digitación Automática para Sibelius</h3>
-          <span style="font-size: 11.5px; color: #64748b; font-weight: bold;">ManuScript · Algoritmia</span>
-        </div>
-        <ul style="margin: 4px 0 0 0; padding-left: 20px; color: #334155; font-size: 12.5px;">
-          <li>Automatización de la digitación de corneta (Do/Re♭) mediante procesamiento algorítmico de partituras complejas.</li>
-          <li>Traducción de reglas de armonía y mecánica instrumental en código de ejecución directa sobre el DOM de partituras.</li>
-        </ul>
-      </div>
-
-      <!-- Proyecto: Web Personal -->
-      <div style="margin-bottom: 10px;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <h3 style="margin: 0; font-size: 13.5px; color: #0f172a;">Portafolio Técnico y Generador Web</h3>
-          <span style="font-size: 11.5px; color: #64748b; font-weight: bold;">HTML5 · CSS3 · JavaScript · Git</span>
-        </div>
-        <ul style="margin: 4px 0 0 0; padding-left: 20px; color: #334155; font-size: 12.5px;">
-          <li>Plataforma web modular personalizada inspirada en circuitos electrónicos, alojada mediante Git y GitHub Pages.</li>
-          <li>Pipeline de renderizado en cliente para exportación vectorial de CV con maquetación limpia.</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <!-- COMPETENCIAS PROFESIONALES -->
-    <div style="margin-top: 22px;">
-      <h2 style="font-size: 15px; margin: 0 0 6px 0; text-transform: uppercase; color: #0b192c; border-bottom: 1.5px solid #2563eb; padding-bottom: 2px; letter-spacing: 0.5px;">
-        Competencias Clave
-      </h2>
-      <p style="margin: 0; color: #334155; font-size: 12.5px;">
-        Pensamiento algorítmico y deductivo · Capacidad de prototipado rápido · Depuración y análisis riguroso de errores · Compromiso con el código limpio y la documentación técnica · Colaboración efectiva en equipos multidisciplinares.
-      </p>
     </div>
 
   </div>
 
-  <!-- Librerías para exportar a PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-  <!-- Script con Paginación Automática para Múltiples Páginas A4 -->
   <script>
   document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("download-pdf");
-
     btn.addEventListener("click", async () => {
       const { jsPDF } = window.jspdf;
-      const element = document.getElementById("cv-pdf");
+      const page1 = document.getElementById("cv-page-1");
+      const page2 = document.getElementById("cv-page-2");
 
-      // 1. Mostrar temporalmente para renderizado
-      element.style.transform = "translateY(0)";
-      await new Promise(r => setTimeout(r, 50));
+      // Posicionamos los elementos en pantalla para que html2canvas pueda leerlos
+      page1.style.position = "absolute";
+      page1.style.left = "0";
+      page1.style.top = "0";
 
-      // 2. Renderizar con html2canvas en alta escala
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#ffffff"
-      });
+      page2.style.position = "absolute";
+      page2.style.left = "0";
+      page2.style.top = "1130px";
 
-      // 3. Crear PDF A4 vertical (210mm x 297mm)
+      await new Promise(r => setTimeout(r, 100));
+
       const pdf = new jsPDF("p", "mm", "a4");
       const pageWidth = 210;
       const pageHeight = 297;
 
-      // Calcular la altura proporcional de todo el canvas
-      const imgHeight = (canvas.height * pageWidth) / canvas.width;
-      let heightLeft = imgHeight;
-      let position = 0;
+      // Renderizar página 1
+      const canvas1 = await html2canvas(page1, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
+      const imgData1 = canvas1.toDataURL("image/jpeg", 0.98);
+      pdf.addImage(imgData1, "JPEG", 0, 0, pageWidth, pageHeight);
 
-      const imgData = canvas.toDataURL("image/jpeg", 0.98);
+      // Renderizar página 2
+      const canvas2 = await html2canvas(page2, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
+      const imgData2 = canvas2.toDataURL("image/jpeg", 0.98);
+      pdf.addPage();
+      pdf.addImage(imgData2, "JPEG", 0, 0, pageWidth, pageHeight);
 
-      // 4. Inserción de la primera página
-      pdf.addImage(imgData, "JPEG", 0, position, pageWidth, imgHeight);
-      heightLeft -= pageHeight;
-
-      // 5. Inserción automática de páginas subsiguientes si el contenido supera 1 página
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, "JPEG", 0, position, pageWidth, imgHeight);
-        heightLeft -= pageHeight;
-      }
-
-      // 6. Guardar archivo y volver a ocultar el elemento
       pdf.save("CV_Cristian_Racero_Romero.pdf");
-      element.style.transform = "translateY(-300vh)";
+
+      // Ocultar de nuevo los elementos fuera de pantalla
+      page1.style.position = "fixed";
+      page1.style.left = "-9999px";
+      page2.style.position = "fixed";
+      page2.style.left = "-9999px";
     });
   });
   </script>

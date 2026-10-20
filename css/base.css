@@ -1,107 +1,97 @@
-/* === Estilo general === */
-body {
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  
+  --border-color: #e2e8f0;
+  --border-hover: #bae6fd;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --azure-primary: #0284c7;
+  --azure-light: #e0f2fe;
+  --azure-hover: #0369a1;
+  --azure-glow: rgba(56, 189, 248, 0.25);
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(14, 165, 233, 0.08);
+  --shadow-lg: 0 10px 25px rgba(14, 165, 233, 0.12);
+}
+
+* {
   margin: 0;
-  background-color: #0D1117;
-  color: #E6EDF3;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
 }
 
-/* === Foto superior === */
-.top-photo {
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CONTENEDOR GENERAL RESPONSIVE */
+.main-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem 1.5rem;
+  flex: 1;
   width: 100%;
-  text-align: center;
-  margin-top: 15px;
-  margin-bottom: 10px;
 }
 
-.profile-photo {
-  width: 110px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #00C853;
-  box-shadow: 0 0 15px #00C853;
-  animation: fadeIn 2s ease-in-out;
-}
-
-/* === Menú superior === */
-nav {
-  position: absolute;
-  top: 170px;
-  width: 100%;
-  text-align: center;
-  z-index: 10;
-}
-
-nav a {
-  color: #E6EDF3;
+/* BOTONES LUMINOSOS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
   text-decoration: none;
-  margin: 0 25px;
-  font-size: 0.9em;
-  letter-spacing: 2px;
-  transition: color 0.3s, border-bottom 0.3s;
-  white-space: nowrap;
+  font-size: 0.92rem;
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
 }
 
-nav a:hover {
-  color: #00C853;
+.btn-primary {
+  background: var(--azure-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
 }
 
-nav a.active {
-  border-bottom: 2px solid #00C853;
-  padding-bottom: 3px;
-  color: #00C853;
+.btn-primary:hover {
+  background: var(--azure-hover);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+  transform: translateY(-2px);
 }
 
-/* === Footer === */
-footer {
-  position: relative;
-  margin-top: 60px;
-  width: 100%;
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--azure-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  border-color: var(--azure-primary);
+  background: var(--azure-light);
+  transform: translateY(-2px);
+}
+
+/* FOOTER LIMPIO */
+.main-footer {
   text-align: center;
-  font-size: 0.8em;
-  color: #B0BEC5;
-  z-index: 1;
-}
-
-/* === Animaciones === */
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(1.05); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 10px #00C853; }
-  to { text-shadow: 0 0 30px #00FF7F; }
-}
-
-/* === Responsive común === */
-@media (max-width: 768px) {
-
-  .profile-photo {
-    width: 85px;
-    height: 85px;
-  }
-
-  nav {
-    top: 130px;
-  }
-
-  nav a {
-    margin: 0 10px;
-    font-size: 0.75em;
-    letter-spacing: 1px;
-  }
-
-  footer {
-    position: static;
-    margin-top: 40px;
-    padding-bottom: 20px;
-  }
+  padding: 2.5rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  background: #ffffff;
+  margin-top: auto;
 }

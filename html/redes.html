@@ -3,63 +3,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Redes Sociales · Cristian Racero</title>
-
-  <!-- CSS -->
+  <title>Redes Sociales y Contacto · Cristian Racero Romero</title>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/redes.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .social-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .social-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+    .social-title {
+      color: var(--azure-primary);
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--azure-light);
+      padding-bottom: 0.5rem;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .social-btn:hover {
+      background: var(--azure-light);
+      border-color: var(--azure-primary);
+      color: var(--azure-primary);
+      transform: translateY(-2px);
+    }
+    .social-btn i {
+      font-size: 1.5rem;
+      color: var(--azure-primary);
+    }
+    /* Estilos del Formulario de Contacto */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .form-control {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: #ffffff;
+      transition: border-color 0.2s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--azure-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+    }
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+  </style>
 </head>
-
 <body>
 
-  <!-- Foto superior -->
-  <div class="top-photo">
-    <img src="../img/logo.png" alt="Logo" class="profile-photo">
-  </div>
+  <header class="top-header">
+    <div class="profile-avatar-box">
+      <img src="../img/index/miFoto.jpg" alt="Cristian Racero Romero" class="profile-avatar">
+    </div>
 
-  <!-- Menú -->
-  <nav>
-    <a href="../index.html">INICIO</a>
-    <a href="../html/proyectos.html">PROYECTOS</a>
-    <a href="../html/articulos.html">ARTÍCULOS</a>
-    <a href="cv.html">CV</a>
-    <a href="redes.html" class="active">REDES SOCIALES</a>
-  </nav>
+    <nav class="nav-menu">
+      <a href="../index.html">INICIO</a>
+      <a href="proyectos.html">PROYECTOS</a>
+      <a href="articulos.html">ARTÍCULOS</a>
+      <a href="cv.html">CV</a>
+      <a href="redes.html" class="active">REDES SOCIALES</a>
+    </nav>
+  </header>
 
-  <!-- Contenido principal -->
-  <section class="socials-container">
+  <main class="main-container social-container">
 
-    <h1 class="section-title">MIS REDES SOCIALES</h1>
+    <div style="margin-bottom: 2rem; text-align: center;">
+      <h1 class="main-title-glow" style="margin: 0; font-size: 2.2rem;">Redes y <span class="title-highlight">Contacto</span></h1>
+      <p style="color: var(--text-secondary); margin-top: 0.4rem;">Conecta conmigo en mis perfiles profesionales o envíame un mensaje directo.</p>
+    </div>
 
-    <!-- GitHub -->
-    <a class="social-card" href="https://github.com/200620132017" target="_blank">
-      <img src="../img/redes/github.png" alt="GitHub">
-      <span>GitHub</span>
-    </a>
+    <!-- Redes Sociales -->
+    <section class="social-card">
+      <h2 class="social-title"><i class="fa-solid fa-share-nodes"></i> Perfiles Oficiales</h2>
+      
+      <div class="social-grid">
+        <a href="https://github.com/200620132017" target="_blank" class="social-btn">
+          <i class="fa-brands fa-github"></i>
+          <div>
+            <div style="font-size: 0.95rem;">GitHub</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); font-weight: normal;">Repositorios y código</div>
+          </div>
+        </a>
 
-    <!-- LinkedIn -->
-    <a class="social-card" href="https://www.linkedin.com/in/cristian-racero-romero-8911b4323/" target="_blank">
-      <img src="../img/redes/linkedin.png" alt="LinkedIn">
-      <span>LinkedIn</span>
-    </a>
+        <a href="https://instagram.com/tu_usuario_instagram" target="_blank" class="social-btn">
+          <i class="fa-brands fa-instagram"></i>
+          <div>
+            <div style="font-size: 0.95rem;">Instagram</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); font-weight: normal;">Música y proyectos</div>
+          </div>
+        </a>
 
-    <!-- Instagram -->
-    <a class="social-card" href="https://www.instagram.com/cristian.racero_10/" target="_blank">
-      <img src="../img/redes/instagram.webp" alt="Instagram">
-      <span>Instagram</span>
-    </a>
+        <a href="https://linkedin.com/in/tu-usuario" target="_blank" class="social-btn">
+          <i class="fa-brands fa-linkedin"></i>
+          <div>
+            <div style="font-size: 0.95rem;">LinkedIn</div>
+            <div style="font-size: 0.78rem; color: var(--text-secondary); font-weight: normal;">Red profesional</div>
+          </div>
+        </a>
+      </div>
+    </section>
 
-    <!-- Email -->
-    <a class="social-card email-card" href="mailto:cristianracerorome@gmail.com">
-      <img src="../img/redes/gmail.webp" alt="Correo">
-      <span>cristianracerorome@gmail.com</span>
-    </a>
+    <!-- Formulario de Contacto Directo -->
+    <section class="social-card">
+      <h2 class="social-title"><i class="fa-solid fa-envelope"></i> Envíame un Mensaje</h2>
+      <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1.5rem;">
+        Completa el formulario y el mensaje llegará directamente a mi correo electrónico.
+      </p>
 
-  </section>
+      <!-- 
+        IMPORTANTE: Recuerda registrarte gratis en https://formspree.io y 
+        reemplazar "https://formspree.io/f/tu_codigo_personal" con tu endpoint único.
+      -->
+      <form action="https://formspree.io/f/maeqgbbk" method="POST" class="contact-form">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+          <div class="form-group">
+            <label for="name">Tu Nombre</label>
+            <input type="text" id="name" name="name" required class="form-control" placeholder="Ej. Juan Pérez">
+          </div>
+          <div class="form-group">
+            <label for="email">Tu Correo Electrónico</label>
+            <input type="email" id="email" name="email" required class="form-control" placeholder="tu@correo.com">
+          </div>
+        </div>
 
-  <!-- Footer -->
-  <footer>
-    © 2026 Cristian Racero
+        <div class="form-group">
+          <label for="subject">Asunto</label>
+          <input type="text" id="subject" name="subject" required class="form-control" placeholder="Motivo de contacto / Propuesta">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" required class="form-control" placeholder="Escribe aquí tu mensaje..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem; cursor: pointer;">
+          <i class="fa-solid fa-paper-plane"></i> Enviar Mensaje
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <p>© 2026 Cristian Racero Romero · Todos los derechos reservados.</p>
   </footer>
 
 </body>

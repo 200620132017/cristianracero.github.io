@@ -3,162 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proyectos · Cristian Racero</title>
-
+  <title>Proyectos · Cristian Racero Romero</title>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/proyectos.css">
+  <link rel="stylesheet" href="../css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
 
-  <!-- Foto superior -->
-  <div class="top-photo">
-    <img src="../img/logo.png" alt="Logo Cristian" class="profile-photo">
-  </div>
-
-  <!-- Menú -->
-  <nav>
-    <a href="../index.html">INICIO</a>
-    <a href="proyectos.html" class="active">PROYECTOS</a>
-    <a href="../html/articulos.html">ARTÍCULOS</a>
-    <a href="cv.html">CV</a>
-    <a href="redes.html">REDES SOCIALES</a>
-  </nav>
-
-  <!-- Contenido principal -->
-  <section class="proyectos-container">
-
-    <h1 class="proyectos-title">PROYECTOS</h1>
-
-    <!-- INTRO ARRIBA -->
-    <div class="proyectos-intro">
-      <p>
-        Esta sección recoge algunos de mis proyectos personales relacionados con
-        <strong>programación, música, desarrollo web y herramientas técnicas</strong>.
-        Iré añadiendo más a medida que avance en nuevos desarrollos.
-      </p>
+  <header class="top-header">
+    <div class="profile-avatar-box">
+      <img src="../img/index/miFoto.jpg" alt="Cristian Racero Romero" class="profile-avatar">
     </div>
 
-    <!-- GRID DE PROYECTOS (2 POR FILA) -->
-    <div class="proyectos-grid">
+    <nav class="nav-menu">
+      <a href="../index.html">INICIO</a>
+      <a href="proyectos.html" class="active">PROYECTOS</a>
+      <a href="articulos.html">ARTÍCULOS</a>
+      <a href="cv.html">CV</a>
+      <a href="redes.html">REDES SOCIALES</a>
+    </nav>
+  </header>
 
-      <!-- PROYECTO 5 -->
-      <div class="proyecto-card">
-        <h2>Linux IPTV Player</h2>
-        <p><strong>Fecha:</strong> 4 Septiembre 2026</p>
-        <p><strong>Tipo:</strong> Desktop App / Streaming Multimedia</p>
-        <p><strong>Tecnologías:</strong> Python · PyQt5 · libmpv · VA-API / NVDEC · HLS</p>
+  <main class="main-container">
 
-        <ul>
-          <li>Motor de alto rendimiento integrado con <code>libmpv</code> y decodificación por hardware (VA-API/NVDEC).</li>
-          <li>Búfer dinámico y reconexión automática tolerante a fallos en streams en directo.</li>
-          <li>Parser de listas M3U con filtrado en tiempo real, categorización y lanzador <code>.desktop</code>.</li>
-        </ul>
-
-        <p>
-          <a href="proyectos/proyecto-iptv.html">
-            Ver proyecto
-          </a>
-        </p>
+    <section class="home-section" style="border-top: none; padding-top: 0;">
+      <div class="section-top-bar" style="margin-bottom: 2rem;">
+        <h2 class="section-heading" style="font-size: 1.8rem;"><i class="fa-solid fa-code"></i> Proyectos de Ingeniería</h2>
       </div>
 
-      <!-- PROYECTO 4 -->
-      <div class="proyecto-card">
-        <h2>Simulador Estocástico del Mundial 2026</h2>
-        <p><strong>Fecha:</strong> 28 junio 2026</p>
-        <p><strong>Tipo:</strong> Inteligencia Artificial / Machine Learning</p>
-        <p><strong>Tecnologías:</strong> Python · XGBoost Regressor · SciPy (Poisson)</p>
+      <div class="projects-grid">
 
-        <ul>
-          <li>Pipeline predictivo de goles esperados basado en histórico moderno.</li>
-          <li>Control de sobreajuste mediante anclaje estructural de Ranking FIFA.</li>
-          <li>Simulación en cascada estocástica con ruido gaussiano y tandas de penaltis.</li>
-        </ul>
+        <!-- Linux IPTV Player -->
+        <article class="project-summary-card">
+          <span class="card-badge">Desktop App · Streaming</span>
+          <h3>Linux IPTV Player</h3>
+          <p>Reproductor nativo de escritorio para Linux optimizado para bajo consumo de CPU con <code>libmpv</code>, decodificación por hardware (VA-API/NVDEC) y reconexión automática en flujos HLS.</p>
+          <div class="card-bottom">
+            <span class="card-tags">Python · PyQt5 · libmpv</span>
+            <a href="proyectos/proyecto-iptv.html" class="card-btn">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
 
-        <p>
-          <a href="proyectos/proyecto-simuladorMundial.html">
-            Ver proyecto
-          </a>
-        </p>
+        <!-- Simulador Mundial 2026 -->
+        <article class="project-summary-card">
+          <span class="card-badge">IA / Machine Learning</span>
+          <h3>Simulador Estocástico Mundial 2026</h3>
+          <p>Pipeline predictivo de goles esperados (xG) entrenado con XGBoost Regressor y modelado probabilístico de Poisson en SciPy, con control de sobreajuste por Ranking FIFA.</p>
+          <div class="card-bottom">
+            <span class="card-tags">Python · XGBoost · SciPy</span>
+            <a href="proyectos/proyecto-simuladorMundial.html" class="card-btn">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Parking Automático -->
+        <article class="project-summary-card">
+          <span class="card-badge">Hardware · Embebidos</span>
+          <h3>Sistema de Parking Automático</h3>
+          <p>Controlador físico en C/C++ sobre Arduino con procesamiento en tiempo real de sensores ultrasónicos (HC-SR04), máquina de estados y control de servomotor.</p>
+          <div class="card-bottom">
+            <span class="card-tags">Arduino · C/C++ · HC-SR04</span>
+            <a href="proyectos/proyecto-parking.html" class="card-btn">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Plugin Sibelius -->
+        <article class="project-summary-card">
+          <span class="card-badge">Algoritmia · Automatización</span>
+          <h3>Plugin de Digitación para Sibelius</h3>
+          <p>Automatización de digitaciones de corneta (Do/Re♭) transformando reglas armónicas e instrumentales en lógica algorítmica sobre el árbol de datos de partituras.</p>
+          <div class="card-bottom">
+            <span class="card-tags">ManuScript · Algoritmia</span>
+            <a href="https://github.com/200620132017/sibelius-fingering-cornet.git" target="_blank" class="card-btn">GitHub <i class="fa-brands fa-github"></i></a>
+          </div>
+        </article>
+
       </div>
+    </section>
 
-      <!-- PROYECTO 3 -->
-      <div class="proyecto-card">
-        <h2>Sistema de Parking Automático</h2>
-        <p><strong>Fecha:</strong> 22 junio 2026</p>
-        <p><strong>Tipo:</strong> Electrónica / Sistemas embebidos</p>
-        <p><strong>Tecnologías:</strong> Arduino · HC-SR04 · Servo</p>
+  </main>
 
-        <ul>
-          <li>Detección de vehículos mediante ultrasonidos.</li>
-          <li>Apertura automática de barrera.</li>
-          <li>Señalización mediante LEDs.</li>
-        </ul>
-
-        <p>
-          <a href="proyectos/proyecto-parking.html">
-            Ver proyecto
-          </a>
-        </p>
-      </div>
-
-      <!-- PROYECTO 2 -->
-      <div class="proyecto-card">
-        <h2>Web personal (cristianracero.github.io)</h2>
-        <p><strong>Fecha:</strong> 12 junio 2026</p>
-        <p><strong>Tipo:</strong> Web estática</p>
-        <p><strong>Tecnologías:</strong> HTML · CSS · JavaScript</p>
-
-        <ul>
-          <li>Diseño PCB-tech desde cero.</li>
-          <li>Botón de descarga del CV en PDF.</li>
-          <li>Despliegue con GitHub Pages.</li>
-        </ul>
-
-        <p>
-          <a href="https://200620132017.github.io/cristianracero.github.io/index.html" target="_blank">
-            Visitar web
-          </a>
-        </p>
-      </div>
-
-      <!-- PROYECTO 1 -->
-      <div class="proyecto-card">
-        <h2>Plugin para Sibelius – Digitación automática</h2>
-        <p><strong>Fecha:</strong> 12 de marzo de 2026</p>
-        <p><strong>Tipo:</strong> Plugin musical</p>
-        <p><strong>Tecnologías:</strong> Lenguaje de plugins de Sibelius</p>
-
-        <ul>
-          <li>Digitación automática de corneta (do-reb).</li>
-          <li>Reglas musicales implementadas desde cero.</li>
-          <li>Optimiza el flujo de trabajo de músicos.</li>
-        </ul>
-
-        <p>
-          <a href="https://github.com/200620132017/sibelius-fingering-cornet.git" target="_blank">
-            Ver en GitHub
-          </a>
-        </p>
-      </div>
-
-    </div>
-
-    <!-- PRÓXIMOS PROYECTOS ABAJO -->
-    <div class="proyectos-futuro">
-      <h2>Próximos proyectos</h2>
-      <p>
-        Estoy trabajando en nuevos proyectos relacionados con
-        <strong>IA, algoritmos, sistemas y desarrollo de software</strong>.
-        Iré añadiendo más información pronto.
-      </p>
-    </div>
-
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    © 2026 Cristian Racero
+  <footer class="main-footer">
+    <p>© 2026 Cristian Racero Romero · Todos los derechos reservados.</p>
   </footer>
 
 </body>

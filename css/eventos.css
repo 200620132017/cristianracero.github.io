@@ -1,0 +1,108 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS PARA EVENTOS Y HACKATONES · CLEAN AZURE
+   ========================================================================== */
+
+.events-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.event-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.8rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--azure-light);
+}
+
+.event-title {
+  color: var(--azure-primary);
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 2px solid var(--azure-light);
+  padding-bottom: 0.4rem;
+}
+
+.event-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.event-role {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.event-date-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--azure-primary);
+  background: var(--azure-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.event-description {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 0.93rem;
+  margin-bottom: 1.2rem;
+  text-align: justify;
+}
+
+.event-subtitle {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 1.2rem;
+  margin-bottom: 0.5rem;
+  border-left: 3px solid var(--azure-primary);
+  padding-left: 0.5rem;
+}
+
+.event-ul {
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.event-ul li {
+  margin-bottom: 0.4rem;
+}
+
+.event-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+}
+
+.event-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+}
