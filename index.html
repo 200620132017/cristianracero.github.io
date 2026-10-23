@@ -59,8 +59,19 @@
         <h2 class="section-heading"><i class="fa-solid fa-code"></i> Proyectos Destacados</h2>
         <a href="html/proyectos.html" class="section-link">Ver catálogo completo &rarr;</a>
       </div>
-
+    
+      
       <div class="projects-grid">
+        <!-- C Garbage Collector -->
+        <article class="project-summary-card">
+          <span class="card-badge">Sistemas · Memoria C</span>
+          <h3>Custom C Garbage Collector</h3>
+          <p>Recolector de basura automático en C basado en algoritmos <em>Mark and Sweep</em> y rastreo transitivo en el heap con soporte para Valgrind.</p>
+          <div class="card-bottom">
+            <span class="card-tags">C · Punteros · Valgrind</span>
+            <a href="html/proyectos/proyecto-gc.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
         <!-- Linux IPTV Player -->
         <article class="project-summary-card">
           <span class="card-badge">Desktop App · Streaming</span>
@@ -83,16 +94,7 @@
           </div>
         </article>
 
-        <!-- Parking Embebido -->
-        <article class="project-summary-card">
-          <span class="card-badge">Hardware · Embebidos</span>
-          <h3>Sistema de Parking Automático</h3>
-          <p>Controlador físico en C/C++ sobre Arduino con filtrado en tiempo real de señales ultrasónicas (HC-SR04) y servomotores.</p>
-          <div class="card-bottom">
-            <span class="card-tags">Arduino · C/C++ · HC-SR04</span>
-            <a href="html/proyectos/proyecto-parking.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </article>
+        
       </div>
     </section>
 
@@ -102,7 +104,23 @@
         <h2 class="section-heading"><i class="fa-solid fa-trophy"></i> Eventos y Hackatones</h2>
       </div>
       <div class="events-list">
-        
+        <!-- Curso de Hacking Ético -->
+        <article class="event-item-card">
+          <div class="event-item-header">
+            <h3>Curso de Hacking Ético — THE BIG SCHOOL</h3>
+            <span class="event-date">Formación Especializada</span>
+          </div>
+          <p class="event-role">Impartido por Mario Álvarez y Chema Alonso</p>
+          <p class="event-desc">
+            Adquisición de competencias avanzadas en auditoría de seguridad, análisis de vulnerabilidades y metodologías ofensivas.
+          </p>
+          <div class="card-bottom" style="margin-top: 1rem;">
+            <div class="event-tags">
+              <span>Ciberseguridad</span> <span>Hacking Ético</span> <span>The Big School</span> <span>Chema Alonso</span>
+            </div>
+            <a href="html/eventos/hacking-etico.html" class="card-btn">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
         <!-- III Malackathon 2026 -->
         <article class="event-item-card">
           <div class="event-item-header">
@@ -133,6 +151,20 @@
   <!-- SCRIPT BUSCADOR GLOBAL ACTUALIZADO (PROYECTOS, EVENTOS, ARTÍCULOS) -->
   <script>
     const searchableContent = [
+      {
+        title: "Custom C Garbage Collector",
+        type: "Proyecto",
+        desc: "Recolector de basura en C con Mark and Sweep y control de fugas con Valgrind.",
+        url: "html/proyectos/proyecto-gc.html",
+        keywords: "c garbage collector mark and sweep memoria punteros valgrind sistemas"
+      },
+      {
+        title: "Curso de Hacking Ético (THE BIG SCHOOL)",
+        type: "Formación / Evento",
+        desc: "Programa formativo en ciberseguridad impartido por Mario Álvarez y Chema Alonso.",
+        url: "html/eventos/hacking-etico.html",
+        keywords: "hacking etico ciberseguridad the big school chema alonso mario alvarez curso"
+      },
       {
         title: "Linux IPTV Player",
         type: "Proyecto",

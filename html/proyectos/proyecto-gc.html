@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom C Garbage Collector · Cristian Racero Romero</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-size: 15px;
+    }
+    .project-container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.8rem;
+    }
+    .project-title {
+      color: var(--azure-primary);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--azure-light);
+      padding-bottom: 0.4rem;
+    }
+    .project-subtitle {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 1.2rem;
+      margin-bottom: 0.4rem;
+      border-left: 3px solid var(--azure-primary);
+      padding-left: 0.5rem;
+    }
+    .project-ul {
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .project-ul li {
+      margin-bottom: 0.4rem;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.2rem;
+      border-radius: 10px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin-top: 1rem;
+      line-height: 1.5;
+    }
+    .code-comment { color: #64748b; }
+    .code-keyword { color: #38bdf8; font-weight: bold; }
+    .code-type { color: #34d399; }
+    .code-number { color: #f472b6; }
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.4rem;
+      background: var(--azure-primary);
+      color: #ffffff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .project-btn:hover {
+      background: #0369a1;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="profile-avatar-box">
+      <img src="../../img/index/miFoto.jpg" alt="Cristian Racero Romero" class="profile-avatar">
+    </div>
+
+    <nav class="nav-menu">
+      <a href="../../index.html">INICIO</a>
+      <a href="../proyectos.html" class="active">PROYECTOS</a>
+      <a href="../articulos.html">ARTÍCULOS</a>
+      <a href="../cv.html">CV</a>
+      <a href="../redes.html">REDES SOCIALES</a>
+    </nav>
+  </header>
+
+  <main class="main-container project-container">
+
+    <!-- Cabecera del Proyecto -->
+    <div style="margin-bottom: 1.8rem;">
+      <a href="../proyectos.html" style="color: var(--azure-primary); text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem;">
+        <i class="fa-solid fa-arrow-left"></i> Volver a Proyectos
+      </a>
+      <h1 class="main-title-glow" style="margin: 0; font-size: 2rem; text-align: left;">Custom C <span class="title-highlight">Garbage Collector</span></h1>
+      <p style="color: var(--text-secondary); margin-top: 0.3rem; font-size: 1rem;">
+        Recolector de basura conservador en C basado en el algoritmo <em>Mark and Sweep</em> y rastreo transitivo en el heap.
+      </p>
+    </div>
+
+    <!-- 1. Introducción y Objetivos -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid fa-circle-info"></i> 1. Introducción y Motivación</h2>
+      <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.8rem; font-size: 0.93rem;">
+        Este proyecto implementa un recolector de basura automático en lenguaje C, buscando un punto medio entre el control absoluto de la gestión manual de memoria y la automatización típica de lenguajes de alto nivel como Java. Está diseñado para reforzar el dominio avanzado de punteros, la asignación dinámica de memoria y la prevención estricta de fugas (memory leaks).
+      </p>
+      <div class="project-subtitle">Objetivos de Diseño</div>
+      <ul class="project-ul">
+        <li>Implementar un registro centralizado de bloques de memoria asignados en el heap.</li>
+        <li>Desarrollar la lógica de rastreo transitivo (traversal) para identificar referencias activas.</li>
+        <li>Garantizar compatibilidad y verificación estricta de ausencia de fugas mediante herramientas de análisis como Valgrind.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Arquitectura y Algoritmo Mark and Sweep -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid fa-microchip"></i> 2. Arquitectura del Recolector</h2>
+      <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.8rem; font-size: 0.93rem;">
+        El funcionamiento del recolector se divide en dos fases fundamentales gestionadas de manera secuencial:
+      </p>
+
+      <div class="project-subtitle">2.1. Fase de Marcado (Mark Phase)</div>
+      <ul class="project-ul">
+        <li>Se escanean los punteros raíz (stack y variables globales) en búsqueda de referencias activas hacia bloques de memoria gestionados.</li>
+        <li>Se realiza un recorrido recursivo o transitivo (rastreo en profundidad) sobre los punteros internos de las estructuras para marcar como vivos (<code>marked = 1</code>) todos los nodos alcanzables.</li>
+      </ul>
+
+      <div class="project-subtitle">2.2. Fase de Barrido (Sweep Phase)</div>
+      <ul class="project-ul">
+        <li>Se recorre la lista completa de metadatos de asignaciones activas en el heap.</li>
+        <li>Aquellos bloques que no hayan sido marcados durante la fase anterior se consideran huérfanos (fugas potenciales) y se liberan automáticamente mediante <code>free()</code>, actualizando el registro interno.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Enlace al Repositorio -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid code"></i> 3. Código Fuente y Repositorio</h2>
+      <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.2rem; font-size: 0.93rem;">
+        El código fuente completo, incluyendo la implementación de las estructuras de control, los algoritmos de barrido y la documentación técnica, se encuentra disponible en GitHub de forma abierta:
+      </p>
+      <a href="https://github.com/200620132017/Garbage-Collector-for-C.git" target="_blank" class="project-btn">
+        <i class="fa-brands fa-github"></i> Ver Repositorio en GitHub
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <p>© 2026 Cristian Racero Romero · Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
