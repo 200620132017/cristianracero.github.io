@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CuckooVietaSet · Cristian Racero Romero</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-size: 15px; }
+    .project-container { max-width: 850px; margin: 0 auto; padding: 0 1rem; }
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.8rem;
+    }
+    .project-title {
+      color: var(--azure-primary);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--azure-light);
+      padding-bottom: 0.4rem;
+    }
+    .project-subtitle {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 1.2rem;
+      margin-bottom: 0.4rem;
+      border-left: 3px solid var(--azure-primary);
+      padding-left: 0.5rem;
+    }
+    .project-ul {
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .project-ul li { margin-bottom: 0.45rem; }
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .bench-table th, .bench-table td {
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+    }
+    .bench-table th {
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.4rem;
+      background: var(--azure-primary);
+      color: #ffffff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .project-btn:hover { background: #0369a1; transform: translateY(-2px); }
+    .project-btn-secondary {
+      background: #ffffff;
+      color: var(--azure-primary);
+      border: 1.5px solid var(--azure-primary);
+    }
+    .project-btn-secondary:hover { background: var(--azure-light); }
+    .pdf-frame-wrap {
+      margin-top: 1.2rem;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 620px;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="profile-avatar-box">
+      <img src="../../img/index/miFoto.jpg" alt="Cristian Racero Romero" class="profile-avatar">
+    </div>
+
+    <nav class="nav-menu">
+      <a href="../../index.html">INICIO</a>
+      <a href="../proyectos.html" class="active">PROYECTOS</a>
+      <a href="../articulos.html">ARTÍCULOS</a>
+      <a href="../cv.html">CV</a>
+      <a href="../redes.html">REDES SOCIALES</a>
+    </nav>
+  </header>
+
+  <main class="main-container project-container">
+
+    <div style="margin-bottom: 1.8rem;">
+      <a href="../proyectos.html" style="color: var(--azure-primary); text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem;">
+        <i class="fa-solid fa-arrow-left"></i> Volver a Proyectos
+      </a>
+      <h1 class="main-title-glow" style="margin: 0; font-size: 2rem; text-align: left;">CuckooVietaSet <span class="title-highlight">· Tabla Hash Algebraica en &#8450;&#8346;</span></h1>
+      <p style="color: var(--text-secondary); margin-top: 0.3rem; font-size: 1rem;">
+        Estructura de datos en Java sobre el primo de Mersenne <em>p = 2<sup>31</sup> - 1</em> con Cuckoo Hashing y codificación simétrica de Vieta.
+      </p>
+    </div>
+
+    <!-- 1. Problema -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid fa-circle-info"></i> 1. ¿Qué problema resuelve?</h2>
+      <p style="color: var(--text-secondary); line-height: 1.65; font-size: 0.94rem;">
+        A diferencia de las tablas hash tradicionales basadas en encadenamiento o direccionamiento abierto, <strong>CuckooVietaSet</strong> garantiza <em>O(1)</em> en el peor caso para consultas (<code>contains</code>) y eliminaciones (<code>remove</code>), inspeccionando como máximo dos cubetas por operación y prescindiendo de <em>tombstones</em> o del <em>boxing</em> de objetos <code>Long</code> en el heap.
+      </p>
+    </section>
+
+    <!-- 2. Cómo funciona -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid fa-microchip"></i> 2. Cómo funciona</h2>
+      <ul class="project-ul">
+        <li><strong>Cuckoo Hashing:</strong> Cada elemento tiene únicamente dos posibles ubicaciones determinadas por <code>h1(x)</code> y <code>h2(x)</code>.</li>
+        <li><strong>Codificación de Vieta:</strong> Las cubetas admiten 2 elementos no nulos (<em>a, b &isin; &#8450;&#8346;*</em>), pero en lugar de guardarlos en claro almacenan sus coeficientes simétricos <em>S<sub>1</sub> = a + b (mod p)</em> y <em>S<sub>2</sub> = a &middot; b (mod p)</em>. El <code>0</code> se gestiona con una bandera booleana dedicada (<code>hasZero</code>) al carecer de inverso multiplicativo.</li>
+        <li><strong>Consultas sin raíces:</strong> Comprobar pertenencia se reduce a evaluar <em>a<sup>2</sup> - S<sub>1</sub>a + S<sub>2</sub> &equiv; 0 (mod p)</em>. La resolución cuadrática en &#8450;&#8346; (aprovechando <em>p &equiv; 3 (mod 4)</em>) se reserva para expulsiones de Cuckoo y al iterar.</li>
+        <li><strong>Optimizaciones de bajo nivel:</strong> Se evita el operador módulo (<code>%</code>) mediante reducción rápida de Mersenne (<code>(x &amp; P) + (x &gt;&gt;&gt; 31)</code>) y máscara de bits (<code>h &amp; (capacity - 1)</code>) con capacidades en potencia de dos.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Benchmark -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid fa-gauge-high"></i> 3. Resultados (Benchmark vs. HashSet&lt;Long&gt;)</h2>
+      <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.93rem;">
+        Medido en Java 22 con calentamiento previo de la JVM para <em>N = 50 000</em> elementos:
+      </p>
+      <table class="bench-table">
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Ratio</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>contains()</code> [hit]</td>
+            <td>0.56x</td>
+            <td>15.50 ms vs 27.90 ms (44% más rápido)</td>
+          </tr>
+          <tr>
+            <td>Memoria aproximada</td>
+            <td>0.71x</td>
+            <td>2.26 MB vs 3.17 MB (~29% menos memoria)</td>
+          </tr>
+          <tr>
+            <td><code>add()</code></td>
+            <td>1.26x</td>
+            <td>15.12 ms vs 12.04 ms</td>
+          </tr>
+          <tr>
+            <td><code>contains()</code> [miss]</td>
+            <td>1.23x</td>
+            <td>7.59 ms vs 6.19 ms</td>
+          </tr>
+          <tr>
+            <td><code>remove()</code></td>
+            <td>2.29x</td>
+            <td>11.25 ms vs 4.92 ms (penalizado por <code>modInv</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Documentación técnica en PDF -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid fa-file-pdf"></i> 4. Documentación técnica (PDF)</h2>
+      <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.93rem;">
+        Memoria compilada desde LaTeX con demostraciones algebraicas sobre &#8450;&#8346;, invariantes del TAD, cotas de colisión y análisis riguroso de complejidad temporal y espacial.
+      </p>
+
+      <div class="project-actions">
+        <!-- TODO: Sustituye #TODO_PDF_CUCKOO_VIETA por la ruta/URL del PDF (ej. ../../docs/cuckoo-vieta-set.pdf) -->
+        <a href="../../sources/cuckoo-vieta.pdf" target="_blank" rel="noopener noreferrer" class="project-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir PDF en pestaña nueva
+        </a>
+        <a href="../../sources/cuckoo-vieta.pdf" download class="project-btn project-btn-secondary">
+          <i class="fa-solid fa-download"></i> Descargar PDF
+        </a>
+      </div>
+
+      <div class="pdf-frame-wrap">
+        <!-- TODO: Sustituye #TODO_PDF_CUCKOO_VIETA por la misma ruta/URL del PDF -->
+        <object data="../../sources/cuckoo-vieta.pdf" type="application/pdf" class="pdf-frame">
+          <iframe src="../../sources/cuckoo-vieta.pdf" class="pdf-frame" title="Documentación técnica CuckooVietaSet">
+            <p style="padding: 1.25rem; color: var(--text-secondary);">
+              No se puede mostrar la vista previa del PDF aquí. Usa los botones superiores para abrirlo o descargarlo.
+            </p>
+          </iframe>
+        </object>
+      </div>
+    </section>
+
+    <!-- 5. Stack y Repositorio -->
+    <section class="project-card">
+      <h2 class="project-title"><i class="fa-solid fa-code"></i> 5. Stack, verificación y repositorio</h2>
+      <div class="project-subtitle">Java 22 · JUnit 5 · Maven</div>
+      <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.93rem;">
+        Incluye suite de tests unitarios y de estrés en JUnit 5 validada frente a <code>HashSet&lt;Long&gt;</code> y métodos factoría (<code>empty</code>, <code>withCapacity</code>, <code>copyOf</code>).
+      </p>
+      <div class="project-actions">
+        <!-- TODO: Sustituye #TODO_URL_REPO_CUCKOO_VIETA por la URL del repositorio -->
+        <a href="https://github.com/200620132017/cuckoo-vieta-set.git" target="_blank" rel="noopener noreferrer" class="project-btn">
+          <i class="fa-brands fa-github"></i> Ver Repositorio en GitHub
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <p>© 2026 Cristian Racero Romero · Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

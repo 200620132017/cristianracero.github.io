@@ -352,8 +352,21 @@
 
       <div class="cv-item">
         <div class="cv-header-row">
+          <h3><a href="proyectos/proyecto-cuckoo-vieta.html">CuckooVietaSet — Tabla Hash Algebraica en &#8450;&#8346; <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 0.2rem;"></i></a></h3>
+          <span class="cv-tag-date">Java 22 · JUnit 5 · Maven · LaTeX</span>
+        </div>
+        <div class="cv-sub">Estructuras de Datos &amp; Aritmética Modular · Proyecto personal</div>
+        <ul class="cv-ul">
+          <li>Conjunto de enteros sobre el primo de Mersenne <em>p = 2<sup>31</sup> - 1</em> combinando Cuckoo Hashing y codificación simétrica de Vieta sin almacenar pares en claro.</li>
+          <li>Consultas y borrados en <em>O(1)</em> en el peor caso, con reducción rápida de Mersenne, bitmasking y resolución cuadrática diferida.</li>
+          <li>Benchmark frente a <code>HashSet&lt;Long&gt;</code> (<em>N = 50 000</em>): ~29% menos memoria y 44% más rápido en <code>contains</code> con acierto; validado con JUnit 5 y memoria en LaTeX.</li>
+        </ul>
+      </div>
+
+      <div class="cv-item">
+        <div class="cv-header-row">
           <h3><a href="proyectos/proyecto-gc.html">Custom C Garbage Collector <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem; margin-left: 0.2rem;"></i></a></h3>
-          <span class="cv-tag-date">C · Mark & Sweep · Valgrind</span>
+          <span class="cv-tag-date">C · Mark &amp; Sweep · Valgrind</span>
         </div>
         <div class="cv-sub">Sistemas y Gestión de Memoria · Proyecto personal</div>
         <ul class="cv-ul">
@@ -486,7 +499,7 @@
         </div>
 
         <!-- Sistemas -->
-        <div style="margin-bottom: 2px; font-size: 9.5px; font-weight: bold; color: #0f172a; border-left: 2px solid #0284c7; padding-left: 4px;">Sistemas & Herramientas</div>
+        <div style="margin-bottom: 2px; font-size: 9.5px; font-weight: bold; color: #0f172a; border-left: 2px solid #0284c7; padding-left: 4px;">Sistemas &amp; Herramientas</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; font-size: 9px; margin-bottom: 4px;">
           <div>
             <div style="margin-bottom: 1px;"><strong>Linux (Ubuntu, Bash)</strong></div>
@@ -538,120 +551,121 @@
       width: 800px;
       height: 1130px;
       background: #ffffff;
-      padding: 26px 36px;
+      padding: 22px 36px;
       font-family: 'Segoe UI', Arial, sans-serif;
       color: #0f172a;
-      line-height: 1.35;
+      line-height: 1.3;
       font-size: 10.5px;
       box-sizing: border-box;
       overflow: hidden;
     ">
       <!-- HABILIDADES BLANDAS EN PÁGINA 2 -->
       <div>
-        <h2 style="font-size: 11.5px; margin: 0 0 4px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Habilidades Blandas</h2>
+        <h2 style="font-size: 11px; margin: 0 0 3px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Habilidades Blandas</h2>
 
-        <div style="margin-bottom: 3px;">
+        <div style="margin-bottom: 2px;">
           <div style="display: flex; justify-content: space-between;">
-            <strong style="font-size: 10px; color: #0f172a;">Trabajo en Equipo y Colaboración Técnica</strong>
-            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Alta Capacidad</span>
+            <strong style="font-size: 9.5px; color: #0f172a;">Trabajo en Equipo y Colaboración Técnica</strong>
+            <span style="font-size: 8.5px; color: #0284c7; font-weight: bold;">Alta Capacidad</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Coordinación en entornos universitarios y hackatones</div>
-          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
-            Facilidad para integrarme en equipos multidisciplinares, aportar soluciones constructivas y colaborar en el desarrollo coordinado de proyectos de software mediante control de versiones y revisión de código.
+          <p style="margin: 0; color: #334155; font-size: 9px; text-align: justify;">
+            Coordinación en entornos universitarios y hackatones mediante control de versiones y revisión de código.
           </p>
         </div>
 
-        <div style="margin-bottom: 3px;">
+        <div style="margin-bottom: 2px;">
           <div style="display: flex; justify-content: space-between;">
-            <strong style="font-size: 10px; color: #0f172a;">Resolución Analítica de Problemas</strong>
-            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Pensamiento Crítico</span>
+            <strong style="font-size: 9.5px; color: #0f172a;">Resolución Analítica de Problemas</strong>
+            <span style="font-size: 8.5px; color: #0284c7; font-weight: bold;">Pensamiento Crítico</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Enfoque de primeros principios</div>
-          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
-            Mentalidad orientada a descomponer problemas complejos en componentes manejables, diagnosticando fallos de rendimiento o errores lógicos desde la raíz y diseñando soluciones optimizadas.
+          <p style="margin: 0; color: #334155; font-size: 9px; text-align: justify;">
+            Enfoque de primeros principios para descomponer problemas complejos y diagnosticar fallos de rendimiento desde la raíz.
           </p>
         </div>
 
-        <div style="margin-bottom: 3px;">
+        <div style="margin-bottom: 2px;">
           <div style="display: flex; justify-content: space-between;">
-            <strong style="font-size: 10px; color: #0f172a;">Aprendizaje Autónomo y Curiosidad</strong>
-            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Autoaprendizaje</span>
+            <strong style="font-size: 9.5px; color: #0f172a;">Aprendizaje Autónomo y Curiosidad</strong>
+            <span style="font-size: 8.5px; color: #0284c7; font-weight: bold;">Autoaprendizaje</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Investigación y adopción de nuevas tecnologías</div>
-          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
-            Habilidad para explorar, asimilar y aplicar rápidamente nuevas herramientas, librerías y documentación técnica sin supervisión directa, impulsando proyectos personales de alto rendimiento.
+          <p style="margin: 0; color: #334155; font-size: 9px; text-align: justify;">
+            Asimilación rápida de herramientas, librerías y documentación técnica para impulsar proyectos personales.
           </p>
         </div>
 
-        <div style="margin-bottom: 3px;">
+        <div style="margin-bottom: 2px;">
           <div style="display: flex; justify-content: space-between;">
-            <strong style="font-size: 10px; color: #0f172a;">Comunicación Asertiva y Documentación</strong>
-            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Claridad y Rigor</span>
+            <strong style="font-size: 9.5px; color: #0f172a;">Comunicación Asertiva y Documentación</strong>
+            <span style="font-size: 8.5px; color: #0284c7; font-weight: bold;">Claridad y Rigor</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Transmisión clara de conceptos técnicos</div>
-          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
-            Capacidad para explicar conceptos computacionales, algoritmos y decisiones de arquitectura de manera clara y concisa, manteniendo código limpio y documentación estructurada.
+          <p style="margin: 0; color: #334155; font-size: 9px; text-align: justify;">
+            Transmisión clara de conceptos computacionales, algoritmos y decisiones de arquitectura con documentación estructurada.
           </p>
         </div>
 
-        <div style="margin-bottom: 3px;">
+        <div style="margin-bottom: 2px;">
           <div style="display: flex; justify-content: space-between;">
-            <strong style="font-size: 10px; color: #0f172a;">Perseverancia y Gestión del Tiempo</strong>
-            <span style="font-size: 9px; color: #0284c7; font-weight: bold;">Compromiso</span>
+            <strong style="font-size: 9.5px; color: #0f172a;">Perseverancia y Gestión del Tiempo</strong>
+            <span style="font-size: 8.5px; color: #0284c7; font-weight: bold;">Compromiso</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Orientación a resultados bajo presión</div>
-          <p style="margin: 1px 0 0 0; color: #334155; font-size: 9.5px; text-align: justify;">
-            Constancia y sentido de responsabilidad para cumplir plazos exigentes, manteniendo la calidad y el rigor técnico incluso ante bloqueos o imprevistos durante el desarrollo.
+          <p style="margin: 0; color: #334155; font-size: 9px; text-align: justify;">
+            Constancia y responsabilidad para cumplir plazos exigentes manteniendo calidad técnica bajo presión.
           </p>
         </div>
       </div>
 
       <!-- PROYECTOS DESTACADOS EN PÁGINA 2 -->
       <div style="margin-top: 6px;">
-        <h2 style="font-size: 11.5px; margin: 0 0 4px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Proyectos Destacados</h2>
+        <h2 style="font-size: 11px; margin: 0 0 4px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Proyectos Destacados</h2>
 
         <div style="margin-bottom: 4px;">
           <div style="display: flex; justify-content: space-between;">
-            <h3 style="margin: 0; font-size: 10px; color: #0f172a;">Custom C Garbage Collector — Gestión de Memoria a Bajo Nivel</h3>
-            <span style="font-size: 9px; color: #64748b; font-weight: bold;">C · Mark & Sweep · Valgrind</span>
+            <h3 style="margin: 0; font-size: 9.5px; color: #0f172a;">CuckooVietaSet — Tabla Hash Algebraica en &#8450;&#8346;</h3>
+            <span style="font-size: 8.5px; color: #64748b; font-weight: bold;">Java 22 · JUnit 5 · LaTeX</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Sistemas y Punteros · Proyecto personal</div>
-          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
-            <li>Implementación a bajo nivel de un recolector de basura conservador en C basado en algoritmos Mark and Sweep.</li>
-            <li>Desarrollo de rastreo transitivo en el heap para la identificación y liberación segura de bloques huérfanos.</li>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 8.8px;">
+            <li>Cuckoo Hashing y Vieta sobre <em>p = 2<sup>31</sup> - 1</em>; <em>O(1)</em> en peor caso para consultas/borrados con reducción de Mersenne.</li>
+            <li>Benchmark vs. <code>HashSet&lt;Long&gt;</code>: ~29% menos memoria y 44% más rápido en <code>contains</code> (hit); suite JUnit 5 y memoria en LaTeX.</li>
+          </ul>
+        </div>
+
+        <div style="margin-bottom: 4px;">
+          <div style="display: flex; justify-content: space-between;">
+            <h3 style="margin: 0; font-size: 9.5px; color: #0f172a;">Custom C Garbage Collector — Gestión de Memoria a Bajo Nivel</h3>
+            <span style="font-size: 8.5px; color: #64748b; font-weight: bold;">C · Mark &amp; Sweep · Valgrind</span>
+          </div>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 8.8px;">
+            <li>Recolector conservador en C con rastreo transitivo en el heap y liberación de bloques huérfanos.</li>
             <li>Verificación rigurosa de ausencia de fugas de memoria y estabilidad mediante Valgrind.</li>
           </ul>
         </div>
 
         <div style="margin-bottom: 4px;">
           <div style="display: flex; justify-content: space-between;">
-            <h3 style="margin: 0; font-size: 10px; color: #0f172a;">Linux IPTV Player — Reproductor Nativo de Alto Rendimiento</h3>
-            <span style="font-size: 9px; color: #64748b; font-weight: bold;">Python · PyQt5 · libmpv</span>
+            <h3 style="margin: 0; font-size: 9.5px; color: #0f172a;">Linux IPTV Player — Reproductor Nativo de Alto Rendimiento</h3>
+            <span style="font-size: 8.5px; color: #64748b; font-weight: bold;">Python · PyQt5 · libmpv</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Aplicación de Escritorio / Streaming Multimedia · Proyecto personal</div>
-          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
-            <li>Desarrollo de un reproductor IPTV nativo para Linux enfocado en estabilidad, baja latencia y uso eficiente de recursos.</li>
-            <li>Integración del motor multimedia libmpv con soporte de decodificación acelerada por hardware (VA-API / NVDEC).</li>
-            <li>Implementación de un sistema de búfer dinámico y reconexión automática tolerante a cortes en streams en directo (HLS/H.264).</li>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 8.8px;">
+            <li>Reproductor IPTV nativo para Linux con decodificación acelerada (VA-API / NVDEC) y búfer dinámico.</li>
+            <li>Reconexión automática tolerante a cortes en flujos HLS/H.264 y parser M3U con filtrado instantáneo.</li>
           </ul>
         </div>
 
         <div style="margin-bottom: 4px;">
           <div style="display: flex; justify-content: space-between;">
-            <h3 style="margin: 0; font-size: 10px; color: #0f172a;">Simulador Estocástico del Mundial 2026</h3>
-            <span style="font-size: 9px; color: #64748b; font-weight: bold;">Python · XGBoost · SciPy</span>
+            <h3 style="margin: 0; font-size: 9.5px; color: #0f172a;">Simulador Estocástico del Mundial 2026</h3>
+            <span style="font-size: 8.5px; color: #64748b; font-weight: bold;">Python · XGBoost · SciPy</span>
           </div>
-          <div style="font-size: 9px; color: #475569; font-weight: 600;">Inteligencia Artificial / Machine Learning · Proyecto personal</div>
-          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
-            <li>Diseño de un pipeline predictivo en Python para estimación de goles esperados a partir de registros históricos de rendimiento.</li>
-            <li>Entrenamiento de modelos con XGBoost Regressor y modelado probabilístico mediante distribuciones de Poisson con SciPy.</li>
+          <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 8.8px;">
+            <li>Pipeline predictivo de goles esperados con XGBoost Regressor y modelado de Poisson en SciPy.</li>
+            <li>Control de sobreajuste con Ranking FIFA y simulación en cascada con prórrogas/penaltis.</li>
           </ul>
         </div>
       </div>
 
       <div style="margin-top: 6px;">
-        <h2 style="font-size: 11.5px; margin: 0 0 3px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Competencias Profesionales</h2>
-        <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 9px;">
+        <h2 style="font-size: 11px; margin: 0 0 3px 0; text-transform: uppercase; color: #0284c7; border-bottom: 1.5px solid #0284c7; padding-bottom: 2px; font-weight: 700;">Competencias Profesionales</h2>
+        <ul style="margin: 1px 0 0 0; padding-left: 12px; color: #334155; font-size: 8.8px;">
           <li>Capacidad de aprendizaje y resolución analítica y autónoma.</li>
           <li>Rigor en el diseño de arquitecturas eficientes, modulares y tolerantes a fallos.</li>
           <li>Trabajo en equipo y adaptabilidad técnica a nuevos entornos de desarrollo.</li>

@@ -60,8 +60,18 @@
         <a href="html/proyectos.html" class="section-link">Ver catálogo completo &rarr;</a>
       </div>
     
-      
       <div class="projects-grid">
+        <!-- CuckooVietaSet -->
+        <article class="project-summary-card">
+          <span class="card-badge">Estructuras · Álgebra</span>
+          <h3>CuckooVietaSet — Tabla Hash Algebraica en &#8450;&#8346;</h3>
+          <p>Conjunto de enteros en Java sobre <em>p = 2<sup>31</sup> - 1</em> con Cuckoo Hashing y fórmulas de Vieta. <em>O(1)</em> en peor caso para consultas/borrados, ~29% menos memoria y 44% más rápido en <code>contains</code> (hit) frente a <code>HashSet&lt;Long&gt;</code>.</p>
+          <div class="card-bottom">
+            <span class="card-tags">Java 22 · JUnit 5 · Maven · LaTeX</span>
+            <a href="html/proyectos/proyecto-cuckoo-vieta.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
         <!-- C Garbage Collector -->
         <article class="project-summary-card">
           <span class="card-badge">Sistemas · Memoria C</span>
@@ -72,6 +82,7 @@
             <a href="html/proyectos/proyecto-gc.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </article>
+
         <!-- Linux IPTV Player -->
         <article class="project-summary-card">
           <span class="card-badge">Desktop App · Streaming</span>
@@ -80,17 +91,6 @@
           <div class="card-bottom">
             <span class="card-tags">Python · PyQt5 · libmpv</span>
             <a href="html/proyectos/proyecto-iptv.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </article>
-
-        <!-- Simulador Mundial -->
-        <article class="project-summary-card">
-          <span class="card-badge">IA / Machine Learning</span>
-          <h3>Simulador Estocástico Mundial 2026</h3>
-          <p>Pipeline predictivo de goles esperados (xG) y cascada probabilística entrenado con XGBoost Regressor y distribuciones discretas de Poisson en SciPy.</p>
-          <div class="card-bottom">
-            <span class="card-tags">Python · XGBoost · SciPy</span>
-            <a href="html/proyectos/proyecto-simuladorMundial.html" class="card-btn">Ver Proyecto <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </article>
 
@@ -121,6 +121,7 @@
             <a href="html/eventos/hacking-etico.html" class="card-btn">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </article>
+
         <!-- III Malackathon 2026 -->
         <article class="event-item-card">
           <div class="event-item-header">
@@ -138,7 +139,6 @@
             <a href="html/eventos/III_malackaton.html" class="card-btn">Ver Detalles <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </article>
-
       </div>
     </section>
 
@@ -151,6 +151,13 @@
   <!-- SCRIPT BUSCADOR GLOBAL ACTUALIZADO (PROYECTOS, EVENTOS, ARTÍCULOS) -->
   <script>
     const searchableContent = [
+      {
+        title: "CuckooVietaSet",
+        type: "Proyecto",
+        desc: "Tabla hash algebraica en F_p con Cuckoo Hashing, Vieta y reducción de Mersenne en Java 22.",
+        url: "html/proyectos/proyecto-cuckoo-vieta.html",
+        keywords: "java cuckoo hashing vieta mersenne hashset memoria algoritmo junit maven latex"
+      },
       {
         title: "Custom C Garbage Collector",
         type: "Proyecto",
